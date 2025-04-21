@@ -1,2 +1,2 @@
 notebook==7.3.3
-streamlit
+streamlit==1.4.1
