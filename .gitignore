@@ -172,3 +172,7 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Archivos creados por el programa en base a la informacion de datasets
+datasets/usu_hogar_total.csv
+datasets/usu_individual_total.csv
