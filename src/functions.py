@@ -3,6 +3,9 @@ import csv
 
 # Funciones generales
 
+def ruta_datasets():
+    return Path.cwd()/".."/ "datasets" 
+
 def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     """Crea un archivo con el nombre que esta en nombre_total 
     en base al nombre de los archivos recibido"""
@@ -47,6 +50,9 @@ def agregar_columna(archivo, funcion):
 
 
 # Funciones del notebook hogares
+
+def ruta_dataset_hogar():
+    return Path("../datasets").resolve()
 
 def crear_total_hogar(ruta_dataset):
     """Crea el archivo con los datos de hogares de todos 
@@ -186,6 +192,3 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
                 line["CONDICION_LABORAL"] = "Sin información"
         datos.append(line)
     return datos
-
-def ruta_dataset_individuos():
-    return Path.cwd()/".."/ "datasets" 
