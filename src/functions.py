@@ -192,3 +192,18 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
                 line["CONDICION_LABORAL"] = "Sin información"
         datos.append(line)
     return datos
+def condicion_universitario(edad,nivel,termino):
+    condicion = "2"
+    if(edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
+        condicion = 1
+    elif (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 2):
+        condicion = 0
+    else:
+        condicion = 2
+def agregar_columna_UNIVERSITARIO(dict,encabezado):
+    encabezado += ["UNIVERSITARIO"]
+    datos = []
+    for line in dict:
+        line["UNIVERSITARIO"] = condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
+        datos.append(line)
+    return(datos)
