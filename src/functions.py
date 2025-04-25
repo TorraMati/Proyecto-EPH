@@ -1,0 +1,189 @@
+from pathlib import Path
+import csv
+
+# Funciones generales
+
+def crear_total(nombre_total, nombre_archivos):
+    """Crea un archivo con el nombre que esta en nombre_total 
+    en base al nombre de los archivos recibido"""
+    path_datasets = Path.cwd()/"datasets"
+    usu_total = path_datasets / nombre_total
+    print_titulo = False
+    with usu_total.open("w") as total: 
+        for tri in path_datasets.iterdir():
+            for archivo in tri.glob(nombre_archivos):
+                with archivo.open("r") as a:
+                    encabezado = a.readline()
+                    if (not print_titulo):
+                        total.write(encabezado)
+                        print_titulo = True
+                    for line in a:
+                        total.write(line)
+    return usu_total
+
+def abrir_archivo_diccionario(archivo):
+    """Abre el archivo recibido y retorna su contenido en forma de una lista de 
+    diccionarios y su encabezado"""
+    with open(archivo,"r") as archivo_abierto:
+        csv_reader = csv.DictReader(archivo_abierto, delimiter = ';')
+        encabezado = csv_reader.fieldnames
+        dict = []
+        for line in csv_reader:
+            dict.append(line)
+    return dict, encabezado
+
+def escribir_archivo(archivo, encabezado, datos):
+    """Escribe al archivo recibido el encabezado y datos recibidos"""
+    with open(archivo,"w") as archivo_abierto:
+        csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
+        csv_writer.writeheader()
+        csv_writer.writerows(datos)
+
+def agregar_columna(archivo, funcion):
+    """Recibe un archivo y una funcion y escribe al archivo 
+    los datos en base a la funcion recibida"""
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    datos = funcion(dict, encabezado)
+    escribir_archivo (archivo, encabezado, datos)
+
+
+# Funciones del notebook hogares
+
+def crear_total_hogar():
+    """Crea el archivo con los datos de hogares de todos 
+    los trimestres en el directorio datasets"""
+    return crear_total("usu_hogar_total.csv","usu_hogar_*")
+
+def agregar_columna_TIPO_HOGAR(dict, encabezado):
+    encabezado += ["TIPO_HOGAR"]
+    datos = []
+    for line in dict:
+        cantidad_de_habitantes = int(line["IX_TOT"])
+        if (cantidad_de_habitantes == 1):
+            line["TIPO_HOGAR"] = "Unipersonal"
+        elif (cantidad_de_habitantes <= 4):
+            line["TIPO_HOGAR"] = "Nuclear"
+        else:
+            line["TIPO_HOGAR"] = "Extendido"
+        datos.append(line)
+    return datos
+
+def agregar_columna_MATERIAL_TECHUMBRE(dict, encabezado):
+    encabezado += ["MATERIAL_TECHUMBRE"]
+    datos = []
+    for line in dict:
+        cantidad_de_habitantes = int(line["V4"])
+        if (cantidad_de_habitantes <= 4):
+            line["MATERIAL_TECHUMBRE"] = "Material durable"
+        elif (cantidad_de_habitantes <= 7):
+            line["MATERIAL_TECHUMBRE"] = "Material precario"
+        else:
+            line["MATERIAL_TECHUMBRE"] = "No aplica"
+        datos.append(line)
+    return datos
+
+def agregar_columna_DENSIDAD_HOGAR(dict, encabezado):
+    encabezado += ["DENSIDAD_HOGAR"]
+    datos = []
+    for line in dict:
+        habitantes_por_habitaciones = -1 if not int(line["II1"]) else int(line["IX_TOT"]) / int(line["II1"])
+        if (habitantes_por_habitaciones == -1):
+            line["DENSIDAD_HOGAR"] = "No aplicable"
+        elif (habitantes_por_habitaciones < 1):
+            line["DENSIDAD_HOGAR"] = "Bajo"
+        elif (habitantes_por_habitaciones <= 2):
+            line["DENSIDAD_HOGAR"] = "Medio"
+        else:
+            line["DENSIDAD_HOGAR"] = "Alto"
+        datos.append(line)
+    return datos
+
+def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
+    encabezado += ["CONDICION_DE_HABITABILIDAD"]
+    datos = []
+    for line in dict:
+        tiene_agua = int(line["IV6"]) == 1
+        tiene_banio = int(line["IV8"]) == 1
+        banio_fuera_del_terreno = int(line["IV9"]) == 3
+        desague_precario = int(line["IV11"]) in [3, 4]
+        techo_precario = line["MATERIAL_TECHUMBRE"] == "Material precario"
+        piso_precario = int(line["IV3"]) == 3
+        if not tiene_agua or not tiene_banio or banio_fuera_del_terreno or desague_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Insuficiente"
+        elif techo_precario or piso_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Regular"
+        elif tiene_agua and tiene_banio and not techo_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Saludable"
+        else:
+            line["CONDICION_DE_HABITABILIDAD"] = "Buena"
+
+        datos.append(line)
+    return datos
+
+# Funciones del notebook individuos
+
+def crear_total_individual():
+    """Crea el archivo con los datos de individuos de todos 
+    los trimestres en el directorio datasets"""
+    return crear_total("usu_individual_total.csv","usu_individual_*")
+
+def agregar_columna_CH04_str(dict, encabezado):
+    encabezado += ["CH04_str"]
+    datos = []
+    for line in dict:
+        if (line["CH04"] == "1"):
+            line["CH04_str"] = "hombre"
+        else:
+            line["CH04_str"] = "mujer"
+        datos.append(line)
+    return datos
+
+def agregar_columna_NIVEL_ED_str(dict, encabezado):
+    encabezado += ["NIVEL_ED_str"]
+    datos = []
+    for line in dict:
+        match line["NIVEL_ED"]:
+            case "1":
+                line["NIVEL_ED_str"] = "Primario incompleto"
+            case "2":
+                line["NIVEL_ED_str"] = "Primario completo"
+            case "3":
+                line["NIVEL_ED_str"] = "Secundario incompleto"
+            case "4":
+                line["NIVEL_ED_str"] = "Secundario completo"
+            case "5":
+                line["NIVEL_ED_str"] = "Superior o universitario"
+            case "6":
+                line["NIVEL_ED_str"] = "Superior o universitario"
+            case "7":
+                line["NIVEL_ED_str"] = "Sin informacion"
+            case "9":
+                line["NIVEL_ED_str"] = "Sin informacion"
+        datos.append(line)
+    return datos
+
+def tipo_de_ocupado (CAT_OCUP):
+    """Recibe la celda CAT_OCUP y determina si el individuo es ocupado autonomo o dependiente"""
+    CAT_OCUP = int(CAT_OCUP)
+    if (CAT_OCUP <=2):
+        return "Ocupado autónomo"
+    else:
+        return "Ocupado dependiente"
+def agregar_columna_CONDICION_LABORAL(dict, encabezado):
+    encabezado += ["CONDICION_LABORAL"]
+    datos = []
+    for line in dict:
+        match line["ESTADO"]:
+            case "1":
+                line["CONDICION_LABORAL"] = tipo_de_ocupado(line["CAT_OCUP"])
+            case "2":
+                line["CONDICION_LABORAL"] = "Desocupado"
+            case "3":
+                line["CONDICION_LABORAL"] = "Inactivo"
+            case "4":
+                line["CONDICION_LABORAL"] = "Fuera de categoría/sin información"
+            case "0":
+                line["CONDICION_LABORAL"] = "Sin información"
+        datos.append(line)
+    return datos
+
