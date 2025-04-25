@@ -3,14 +3,13 @@ import csv
 
 # Funciones generales
 
-def crear_total(nombre_total, nombre_archivos):
+def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     """Crea un archivo con el nombre que esta en nombre_total 
     en base al nombre de los archivos recibido"""
-    path_datasets = Path.cwd()/"datasets"
-    usu_total = path_datasets / nombre_total
+    usu_total = ruta_dataset / nombre_total
     print_titulo = False
     with usu_total.open("w") as total: 
-        for tri in path_datasets.iterdir():
+        for tri in ruta_dataset.iterdir():
             for archivo in tri.glob(nombre_archivos):
                 with archivo.open("r") as a:
                     encabezado = a.readline()
@@ -49,10 +48,10 @@ def agregar_columna(archivo, funcion):
 
 # Funciones del notebook hogares
 
-def crear_total_hogar():
+def crear_total_hogar(ruta_dataset):
     """Crea el archivo con los datos de hogares de todos 
     los trimestres en el directorio datasets"""
-    return crear_total("usu_hogar_total.csv","usu_hogar_*")
+    return crear_total(ruta_dataset,"usu_hogar_total.csv","usu_hogar_*")
 
 def agregar_columna_TIPO_HOGAR(dict, encabezado):
     encabezado += ["TIPO_HOGAR"]
@@ -122,10 +121,11 @@ def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
 
 # Funciones del notebook individuos
 
-def crear_total_individual():
+def crear_total_individual(ruta_dataset):
     """Crea el archivo con los datos de individuos de todos 
     los trimestres en el directorio datasets"""
-    return crear_total("usu_individual_total.csv","usu_individual_*")
+    
+    return crear_total(ruta_dataset,"usu_individual_total.csv","usu_individual_*")
 
 def agregar_columna_CH04_str(dict, encabezado):
     encabezado += ["CH04_str"]
