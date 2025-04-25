@@ -176,3 +176,6 @@ cython_debug/
 # Archivos creados por el programa en base a la informacion de datasets
 datasets/usu_hogar_total.csv
 datasets/usu_individual_total.csv
+
+#Archivo de testing general
+notebooks/main.ipynb
