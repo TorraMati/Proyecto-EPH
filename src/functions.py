@@ -187,3 +187,5 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
         datos.append(line)
     return datos
 
+def ruta_dataset_individuos():
+    return Path.cwd()/".."/ "datasets" 
