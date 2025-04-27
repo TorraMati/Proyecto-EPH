@@ -1,10 +1,11 @@
 from pathlib import Path
 import csv
+import math
 
 # Funciones generales
 
 def ruta_datasets():
-    return Path.cwd()/".."/ "datasets" 
+    return Path.cwd()/".."/ "datasets"
 
 def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     """Crea un archivo con el nombre que esta en nombre_total 
@@ -48,6 +49,23 @@ def agregar_columna(archivo, funcion):
     datos = funcion(dict, encabezado)
     escribir_archivo (archivo, encabezado, datos)
 
+
+def total_trimestre(archivo, año, trimestre):
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    total = 0
+    for line in dict:
+        if (line["ANO4"] == año and line["TRIMESTRE"] == trimestre):
+            total += int(line["PONDERA"])
+    return total
+
+def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
+    """retorna el porcentaje que representa la cantidad recibida 
+    en relacion al total del archivo (truncado a 2 decimales)"""
+    total = total_trimestre(archivo, año, trimestre)
+    porcentaje = (cantidad / total) * 100
+    #trunca el total a 2 decimales
+    porcentaje = math.trunc(porcentaje * 100) / 100
+    return porcentaje
 
 # Funciones del notebook hogares
 
@@ -207,3 +225,20 @@ def agregar_columna_UNIVERSITARIO(dict,encabezado):
         line["UNIVERSITARIO"] = condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
         datos.append(line)
     return(datos)
+
+
+
+# Funciones de consulta al dataset principal
+
+def porcentaje_personas_alfabetas(archivo):
+    """Informa el porcentaje de personas alfabetas 
+    (que saben leer y escribir) mayores de 2 años en cada año"""
+    cantidad_por_año = {}
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    for line in dict:
+        if not (line["ANO4"] in cantidad_por_año):
+            cantidad_por_año[line["ANO4"]] = 0
+        if (line["CH09"] == "1") and (line["TRIMESTRE"] == "4"):
+            cantidad_por_año[line["ANO4"]] += int(line["PONDERA"])
+    for año in cantidad_por_año:
+        print(f"El porcentaje de personas alfabetas en el año {año} es de: {porcentaje_del_trimestre(archivo, cantidad_por_año[año], año, "4")}%")
