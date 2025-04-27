@@ -258,5 +258,5 @@ def porcentaje_curso_universidad(archivo):
     if (porcentaje != None):
         print (f"El porcentaje de personas que han cursado la universidad en el trimestre {trimestre} del año {año} es de: {porcentaje}%")
     else:
-        print (f"No se poseen datos del trimestre {trimestre} del año {año}")
+        print (f"No se poseen datos del trimestre {trimestre} del año {año} ")
         
