@@ -62,9 +62,12 @@ def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
     """retorna el porcentaje que representa la cantidad recibida 
     en relacion al total del archivo (truncado a 2 decimales)"""
     total = total_trimestre(archivo, año, trimestre)
-    porcentaje = (cantidad / total) * 100
-    #trunca el total a 2 decimales
-    porcentaje = math.trunc(porcentaje * 100) / 100
+    try:
+        porcentaje = (cantidad / total) * 100
+        #trunca el total a 2 decimales
+        porcentaje = math.trunc(porcentaje * 100) / 100
+    except ZeroDivisionError:
+        porcentaje = None
     return porcentaje
 
 # Funciones del notebook hogares
@@ -242,3 +245,18 @@ def porcentaje_personas_alfabetas(archivo):
             cantidad_por_año[line["ANO4"]] += int(line["PONDERA"])
     for año in cantidad_por_año:
         print(f"El porcentaje de personas alfabetas en el año {año} es de: {porcentaje_del_trimestre(archivo, cantidad_por_año[año], año, "4")}%")
+
+
+def porcentaje_curso_universidad(archivo):
+    año, trimestre = input("Ingrese un año\n"), input("Ingrese un trimestre(1-4)\n")
+    cantidad = 0
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    for line in dict:
+        if (line["ANO4"] == año) and (line["TRIMESTRE"] == trimestre) and (line["NIVEL_ED_str"] == "Superior o universitario"):
+            cantidad += int(line["PONDERA"])
+    porcentaje = porcentaje_del_trimestre(archivo, cantidad, año, trimestre)
+    if (porcentaje != None):
+        print (f"El porcentaje de personas que han cursado la universidad en el trimestre {trimestre} del año {año} es de: {porcentaje}%")
+    else:
+        print (f"No se poseen datos del trimestre {trimestre} del año {año}")
+        
