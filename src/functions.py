@@ -37,7 +37,7 @@ def abrir_archivo_diccionario(archivo):
 
 def escribir_archivo(archivo, encabezado, datos):
     """Escribe al archivo recibido el encabezado y datos recibidos"""
-    with open(archivo,"w") as archivo_abierto:
+    with open(archivo,"w",newline = '') as archivo_abierto:
         csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
         csv_writer.writeheader()
         csv_writer.writerows(datos)
@@ -70,7 +70,7 @@ def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
         porcentaje = None
     return porcentaje
 
-# Funciones del notebook hogares
+# Funciones del notebook 
 
 def ruta_dataset_hogar():
     return Path("../datasets").resolve()
@@ -147,7 +147,6 @@ def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
     return datos
 
 # Funciones del notebook individuos
-
 def crear_total_individual(ruta_dataset):
     """Crea el archivo con los datos de individuos de todos 
     los trimestres en el directorio datasets"""
@@ -259,4 +258,10 @@ def porcentaje_curso_universidad(archivo):
         print (f"El porcentaje de personas que han cursado la universidad en el trimestre {trimestre} del año {año} es de: {porcentaje}%")
     else:
         print (f"No se poseen datos del trimestre {trimestre} del año {año} ")
-        
+
+def menos_desocupacion(archivo):
+    with open(archivo,"r") as arch:
+        csv_reader = csv.DictReader(arch,delimiter= ";")
+        for line in csv_reader:
+            if (line["ESTADO"])== "Desocupado":
+                
