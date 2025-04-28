@@ -37,7 +37,7 @@ def abrir_archivo_diccionario(archivo):
 
 def escribir_archivo(archivo, encabezado, datos):
     """Escribe al archivo recibido el encabezado y datos recibidos"""
-    with open(archivo,"w",newline = '') as archivo_abierto:
+    with open(archivo,"w") as archivo_abierto:
         csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
         csv_writer.writeheader()
         csv_writer.writerows(datos)
@@ -262,6 +262,26 @@ def porcentaje_curso_universidad(archivo):
 def menos_desocupacion(archivo):
     with open(archivo,"r") as arch:
         csv_reader = csv.DictReader(arch,delimiter= ";")
+        contador_dict = {}
         for line in csv_reader:
-            if (line["ESTADO"])== "Desocupado":
-                
+            if line["ESTADO"] == "2":
+                anio = line["ANO4"]
+                trimestre = line["TRIMESTRE"]
+
+                if anio not in contador_dict:
+                    contador_dict[anio] = {}
+                if trimestre not in contador_dict[anio]:
+                    contador_dict[anio][trimestre] = 0
+
+                contador_dict[anio][trimestre] += 1
+        anio_c = ""
+        tri_c = ""
+        cant_min = 99999
+        for a in contador_dict:
+            for t in contador_dict[a]: 
+                cantAux = contador_dict[a][t]
+                if cantAux < cant_min:
+                    anio_c=a
+                    tri_c = t
+                    cant_min = cantAux
+        print(f"el año con menor promesa es {anio_c} en el trimestre {tri_c}")
