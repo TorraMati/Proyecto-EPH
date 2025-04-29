@@ -258,30 +258,31 @@ def porcentaje_curso_universidad(archivo):
         print (f"El porcentaje de personas que han cursado la universidad en el trimestre {trimestre} del año {año} es de: {porcentaje}%")
     else:
         print (f"No se poseen datos del trimestre {trimestre} del año {año} ")
-
-def menos_desocupacion(archivo):
-    with open(archivo,"r") as arch:
-        csv_reader = csv.DictReader(arch,delimiter= ";")
-        contador_dict = {}
-        for line in csv_reader:
-            if line["ESTADO"] == "2":
-                anio = line["ANO4"]
-                trimestre = line["TRIMESTRE"]
-
-                if anio not in contador_dict:
-                    contador_dict[anio] = {}
-                if trimestre not in contador_dict[anio]:
-                    contador_dict[anio][trimestre] = 0
-
-                contador_dict[anio][trimestre] += 1
-        anio_c = ""
-        tri_c = ""
-        cant_min = 99999
-        for a in contador_dict:
-            for t in contador_dict[a]: 
-                cantAux = contador_dict[a][t]
+def recorrer_archivo_desocupacion(csv_reader):
+    contador_dict = {}
+    for line in csv_reader:
+        if line["ESTADO"] == "2":
+            anio = line["ANO4"]
+            trimestre = line["TRIMESTRE"]
+            if anio not in contador_dict:
+                contador_dict[anio] = {}
+            if trimestre not in contador_dict[anio]:
+                contador_dict[anio][trimestre] = 0
+            contador_dict[anio][trimestre] += 1
+    return contador_dict
+def el_menor_desocupacion(contador:dict):
+    cant_min = 9999999
+    for a in contador:
+            for t in contador[a]: 
+                cantAux = contador[a][t]
                 if cantAux < cant_min:
                     anio_c=a
                     tri_c = t
                     cant_min = cantAux
+    return anio_c,tri_c
+def menos_desocupacion(archivo):
+    with open(archivo,"r") as arch:
+        csv_reader = csv.DictReader(arch,delimiter= ";")
+        contador_dict = recorrer_archivo_desocupacion(csv_reader)
+        anio_c,tri_c = el_menor_desocupacion(contador_dict)
         print(f"el año con menor promesa es {anio_c} en el trimestre {tri_c}")
