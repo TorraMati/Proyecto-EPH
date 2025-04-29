@@ -37,7 +37,7 @@ def abrir_archivo_diccionario(archivo):
 
 def escribir_archivo(archivo, encabezado, datos):
     """Escribe al archivo recibido el encabezado y datos recibidos"""
-    with open(archivo,"w") as archivo_abierto:
+    with open(archivo,"w", newline = '') as archivo_abierto:
         csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
         csv_writer.writeheader()
         csv_writer.writerows(datos)
