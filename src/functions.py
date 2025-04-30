@@ -40,6 +40,9 @@ def escribir_archivo(archivo, encabezado, datos):
     with open(archivo,"w", newline = '') as archivo_abierto:
         csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
         csv_writer.writeheader()
+        for fila in datos:
+            if None in fila:
+              del fila[None]
         csv_writer.writerows(datos)
 
 def agregar_columna(archivo, funcion):
@@ -219,14 +222,13 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
                 line["CONDICION_LABORAL"] = "Sin información"
         datos.append(line)
     return datos
-def condicion_universitario(edad,nivel,termino):
-    condicion = "2"
-    if(edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
-        condicion = 1
+def condicion_universitario(edad, nivel, termino):
+    if (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
+        return 1 
     elif (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 2):
-        condicion = 0
+        return 0  
     else:
-        condicion = 2
+        return 2  
 def agregar_columna_UNIVERSITARIO(dict,encabezado):
     encabezado += ["UNIVERSITARIO"]
     datos = []
