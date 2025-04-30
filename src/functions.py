@@ -12,7 +12,7 @@ def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     en base al nombre de los archivos recibido"""
     usu_total = ruta_dataset / nombre_total
     print_titulo = False
-    with usu_total.open("w") as total: 
+    with usu_total.open("w", newline ='') as total: 
         for tri in ruta_dataset.iterdir():
             for archivo in tri.glob(nombre_archivos):
                 with archivo.open("r") as a:
@@ -69,7 +69,14 @@ def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
     except ZeroDivisionError:
         porcentaje = None
     return porcentaje
-
+def porcentaje_universal(total,cantidad):
+    try:
+        porcentaje = (cantidad / total) * 100
+        #trunca el total a 2 decimales
+        porcentaje = math.trunc(porcentaje * 100) / 100
+    except ZeroDivisionError:
+        porcentaje = None
+    return porcentaje
 # Funciones del notebook 
 
 def ruta_dataset_hogar():
@@ -286,3 +293,37 @@ def menos_desocupacion(archivo):
         contador_dict = recorrer_archivo_desocupacion(csv_reader)
         anio_c,tri_c = el_menor_desocupacion(contador_dict)
         print(f"el año con menor promesa es {anio_c} en el trimestre {tri_c}")
+def recorrer_archivo_codigo(archivo_diccionario:dict):
+    ranking ={}
+    for line in archivo_diccionario:
+        if (line["UNIVERSITARIO"] == "1"):
+            anglomerado = line["ANGLOMERADO"]
+            codigo = line["CODUSU"]
+            if anglomerado not in ranking:
+                ranking[anglomerado] = {}
+            if codigo not in ranking[anglomerado]:
+                ranking[anglomerado][codigo] = 0
+            ranking[anglomerado][codigo] +=1 
+        print
+    return ranking
+def filtrar_diccionario_con_estudio(ranking_dict:dict):
+    filtrado = {}
+    for provincia in ranking_dict:
+        cumple = 0
+        total = 0
+        for codigo in ranking_dict[provincia]:
+            if ranking_dict[provincia][codigo] >= 2:
+                cumple+=1
+            total += 1
+        filtrado[provincia] = porcentaje_universal(total,cumple)
+    return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
+def top5_anglo_con_hogares_con_estudio_uni(archivo):
+    with open(archivo,"r") as arch:
+        csv_reader = csv.DictReader(arch,delimiter= ";")
+        ranking_dict = recorrer_archivo_codigo(csv_reader)
+        filtrado = filtrar_diccionario_con_estudio(ranking_dict)
+        print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
+        "ocupantes con estudios universitarios o superiores finalizados")
+        for n,i in filtrado.items():
+            print(f"{i}. {n}  % {filtrado[n]}")
+            
