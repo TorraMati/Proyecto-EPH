@@ -328,4 +328,31 @@ def top5_anglo_con_hogares_con_estudio_uni(archivo):
         "ocupantes con estudios universitarios o superiores finalizados")
         for n,i in filtrado.items():
             print(f"{i}. {n}  % {filtrado[n]}")
+
+def porcentaje_propietarios_por_aglomerado(archivo):
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        totales = {}
+        propietarios = {}
+
+        for fila in lector:
+            aglomerado = fila["AGLOMERADO"]
+            tenencia = fila["II7"]
+
+            if aglomerado.strip() != "" and tenencia.strip() != "":
+                if aglomerado not in totales:
+                    totales[aglomerado] = 0
+                    propietarios[aglomerado] = 0
+
+                totales[aglomerado] += 1
+
+                if tenencia in ["1", "2"]:
+                    propietarios[aglomerado] += 1
+
+    print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
+    for aglo in sorted(totales.keys()):
+        total = totales[aglo]
+        prop = propietarios[aglo]
+        porcentaje = (prop / total) * 100 if total > 0 else 0
+        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({prop}/{total})")          
             
