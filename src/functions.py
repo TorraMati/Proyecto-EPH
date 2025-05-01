@@ -299,7 +299,7 @@ def recorrer_archivo_codigo(archivo_diccionario:dict):
     ranking ={}
     for line in archivo_diccionario:
         if (line["UNIVERSITARIO"] == "1"):
-            anglomerado = line["ANGLOMERADO"]
+            anglomerado = line["AGLOMERADO"]
             codigo = line["CODUSU"]
             if anglomerado not in ranking:
                 ranking[anglomerado] = {}
@@ -326,9 +326,7 @@ def top5_anglo_con_hogares_con_estudio_uni(archivo):
         filtrado = filtrar_diccionario_con_estudio(ranking_dict)
         print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
         "ocupantes con estudios universitarios o superiores finalizados")
-        for n,i in filtrado.items():
-            print(f"{i}. {n}  % {filtrado[n]}")
-
+        print(filtrado)
 def porcentaje_propietarios_por_aglomerado(archivo):
     with open(archivo, "r") as arch:
         lector = csv.DictReader(arch, delimiter=";")
