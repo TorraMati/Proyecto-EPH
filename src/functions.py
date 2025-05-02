@@ -371,24 +371,29 @@ def  porcentajePorAglomerado(aglo,totales,criterio):
         porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
         print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
 
-def procesar_aglomerado(fila, criterio, totales, cumplenCriterio,valor1,valor2):
-    aglomerado = fila["AGLOMERADO"]
-    if aglomerado.strip() != "" and criterio.strip() != "":
-        if aglomerado not in totales:
-            totales[aglomerado] = 0
-            cumplenCriterio[aglomerado] = 0
-        totales[aglomerado] += 1
-        if criterio in [valor1, valor2]:
-            cumplenCriterio[aglomerado] += 1           
-        
+def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valor2):
+    columna = fila[campo]
+    if columna.strip() != "" and criterio.strip() != "":
+        if columna not in totales:
+            totales[columna] = 0
+            cumplenCriterio[columna] = 0
+        totales[columna] += 1
+# si valor2=0 es para filtrar solo por un valor.
+        if valor2 != "0": 
+            if criterio in [valor1, valor2]:
+                cumplenCriterio[columna] += 1           
+        else:
+            if criterio in [valor1]:
+                cumplenCriterio[columna]+=1
 def porcentaje_propietarios_por_aglomerado(archivo):
     with open(archivo, "r") as arch:
         lector = csv.DictReader(arch, delimiter=";")
         totales = {}
         propietarios = {}
+        campo="AGLOMERADO"
         for fila in lector:
             tenencia = fila["II7"]
-            procesar_aglomerado(fila,tenencia,totales,propietarios,"1","2")
+            procesar_columna(fila,campo,tenencia,totales,propietarios,"1","2")
     print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
     for aglo in sorted(totales.keys()):
         porcentajePorAglomerado(aglo,totales,propietarios)
@@ -422,10 +427,30 @@ def  porcentaje_personas_nivelUniversitario_superior(archivo):
         totalPersonas = {}
         estudiantes = {}
         lector = csv.DictReader(arch, delimiter=";")
+        campo="AGLOMERADO"
         for fila in lector:
             nivel = fila["CH12"]
-            procesar_aglomerado(fila,nivel,totalPersonas,estudiantes,"7","8")      
+            procesar_columna(fila,campo,nivel,totalPersonas,estudiantes,"7","8")      
     print("Porcentaje de personas que cursaron nivel universitario o superior de cada aglomerado:\n")
     for aglo in sorted(totalPersonas.keys()):
         porcentajePorAglomerado(aglo,totalPersonas,estudiantes)                
-                        
+                                            
+def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        totales = {}
+        inquilinos = {}
+        campo="REGION"
+        for fila in lector:
+            tenencia = fila["II7"]
+            procesar_columna(fila,campo,tenencia,totales,inquilinos,"3","0")
+    porcentajes = []
+    for region in totales:
+        total = totales[region]
+        inq = inquilinos[region]
+        porcentaje = (inq / total) * 100 if total > 0 else 0
+        porcentajes.append((region, porcentaje, inq, total))
+    porcentajes.sort(key=lambda x: x[1], reverse=True)
+        
+        
+        
