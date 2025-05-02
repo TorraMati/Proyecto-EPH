@@ -329,6 +329,7 @@ def menos_desocupacion(archivo):
         contador_dict = recorrer_archivo_desocupacion(csv_reader)
         anio_c,tri_c = el_menor_desocupacion(contador_dict)
         print(f"el año con menor promesa es {anio_c} en el trimestre {tri_c}")
+        
 def recorrer_archivo_codigo(archivo_diccionario:dict):
     ranking ={}
     for line in archivo_diccionario:
@@ -342,6 +343,7 @@ def recorrer_archivo_codigo(archivo_diccionario:dict):
             ranking[anglomerado][codigo] +=1 
         print
     return ranking
+
 def filtrar_diccionario_con_estudio(ranking_dict:dict):
     filtrado = {}
     for provincia in ranking_dict:
@@ -353,6 +355,7 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
             total += 1
         filtrado[str_prov[provincia]] = porcentaje_universal(total,cumple)
     return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
+
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
     with open(archivo,"r") as arch:
         csv_reader = csv.DictReader(arch,delimiter= ";")
@@ -361,32 +364,34 @@ def top5_anglo_con_hogares_con_estudio_uni(archivo):
         print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
         "ocupantes con estudios universitarios o superiores finalizados")
         print(filtrado)
+
+def  porcentajePorAglomerado(aglo,totales,criterio):  
+        total = totales[aglo]
+        cumplenCriterio = criterio[aglo]
+        porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
+        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
+
+def procesar_aglomerado(fila, criterio, totales, cumplenCriterio,valor1,valor2):
+    aglomerado = fila["AGLOMERADO"]
+    if aglomerado.strip() != "" and criterio.strip() != "":
+        if aglomerado not in totales:
+            totales[aglomerado] = 0
+            cumplenCriterio[aglomerado] = 0
+        totales[aglomerado] += 1
+        if criterio in [valor1, valor2]:
+            cumplenCriterio[aglomerado] += 1           
+        
 def porcentaje_propietarios_por_aglomerado(archivo):
     with open(archivo, "r") as arch:
         lector = csv.DictReader(arch, delimiter=";")
         totales = {}
         propietarios = {}
-
         for fila in lector:
-            aglomerado = fila["AGLOMERADO"]
             tenencia = fila["II7"]
-
-            if aglomerado.strip() != "" and tenencia.strip() != "":
-                if aglomerado not in totales:
-                    totales[aglomerado] = 0
-                    propietarios[aglomerado] = 0
-
-                totales[aglomerado] += 1
-
-                if tenencia in ["1", "2"]:
-                    propietarios[aglomerado] += 1
-
+            procesar_aglomerado(fila,tenencia,totales,propietarios,"1","2")
     print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
     for aglo in sorted(totales.keys()):
-        total = totales[aglo]
-        prop = propietarios[aglo]
-        porcentaje = (prop / total) * 100 if total > 0 else 0
-        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({prop}/{total})")  
+        porcentajePorAglomerado(aglo,totales,propietarios)
 
 def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
     with open(archivo, "r") as arch:
@@ -418,20 +423,9 @@ def  porcentaje_personas_nivelUniversitario_superior(archivo):
         estudiantes = {}
         lector = csv.DictReader(arch, delimiter=";")
         for fila in lector:
-            aglomerado = fila["AGLOMERADO"]
             nivel = fila["CH12"]
-            if aglomerado.strip() != "" and nivel.strip() != "":
-                if aglomerado not in totalPersonas:
-                    totalPersonas[aglomerado] = 0
-                    estudiantes[aglomerado] = 0
-                    
-                totalPersonas[aglomerado]+=1
-                if nivel in ["7", "8"]:
-                    estudiantes[aglomerado] += 1
-    print("Porcentaje de personas que cursaron nivel Universitario o Superior de cada aglomerado:\n")
+            procesar_aglomerado(fila,nivel,totalPersonas,estudiantes,"7","8")      
+    print("Porcentaje de personas que cursaron nivel universitario o superior de cada aglomerado:\n")
     for aglo in sorted(totalPersonas.keys()):
-        total = totalPersonas[aglo]
-        prop = estudiantes[aglo]
-        porcentaje = (prop / total) * 100 if total > 0 else 0
-        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({prop}/{total})")                      
+        porcentajePorAglomerado(aglo,totalPersonas,estudiantes)                
                         
