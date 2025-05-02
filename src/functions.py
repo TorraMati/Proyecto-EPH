@@ -411,4 +411,27 @@ def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
             print(f"Aglomerado {aglo_max} con {cantidad} viviendas")
         else:
             print("No se encontraron viviendas con más de dos ocupantes y sin baño.")              
-            
+
+def  porcentaje_personas_nivelUniversitario_superior(archivo):
+    with open(archivo, "r") as arch:
+        totalPersonas = {}
+        estudiantes = {}
+        lector = csv.DictReader(arch, delimiter=";")
+        for fila in lector:
+            aglomerado = fila["AGLOMERADO"]
+            nivel = fila["CH12"]
+            if aglomerado.strip() != "" and nivel.strip() != "":
+                if aglomerado not in totalPersonas:
+                    totalPersonas[aglomerado] = 0
+                    estudiantes[aglomerado] = 0
+                    
+                totalPersonas[aglomerado]+=1
+                if nivel in ["7", "8"]:
+                    estudiantes[aglomerado] += 1
+    print("Porcentaje de personas que cursaron nivel Universitario o Superior de cada aglomerado:\n")
+    for aglo in sorted(totalPersonas.keys()):
+        total = totalPersonas[aglo]
+        prop = estudiantes[aglo]
+        porcentaje = (prop / total) * 100 if total > 0 else 0
+        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({prop}/{total})")                      
+                        
