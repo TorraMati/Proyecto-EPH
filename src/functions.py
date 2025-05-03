@@ -454,5 +454,18 @@ def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
         porcentajes.append((region, porcentaje, inq, total))
     porcentajes.sort(key=lambda x: x[1], reverse=True)
         
-        
-        
+#funciones streamlit
+
+def get_fecha_archivo_antiguo():
+    anio = 9999
+    trimestre = 9999
+    path_datasets = ruta_datasets()
+
+    for a in path_datasets.glob("EPH*"):
+       aux_anio = int(a.name.split("_")[4])
+       if aux_anio < anio:
+           anio = aux_anio
+           aux_tri =int(a.name.split("_")[2][0])
+           if aux_tri < trimestre:
+               trimestre = aux_tri
+    print(f"{trimestre}/{anio}")
