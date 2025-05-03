@@ -328,7 +328,7 @@ def menos_desocupacion(archivo):
         csv_reader = csv.DictReader(arch,delimiter= ";")
         contador_dict = recorrer_archivo_desocupacion(csv_reader)
         anio_c,tri_c = el_menor_desocupacion(contador_dict)
-        print(f"el año con menor promesa es {anio_c} en el trimestre {tri_c}")
+        print(f"el año con menor pobresa es {anio_c} en el trimestre {tri_c}")
         
 def recorrer_archivo_codigo(archivo_diccionario:dict):
     ranking ={}
@@ -363,13 +363,15 @@ def top5_anglo_con_hogares_con_estudio_uni(archivo):
         filtrado = filtrar_diccionario_con_estudio(ranking_dict)
         print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
         "ocupantes con estudios universitarios o superiores finalizados")
-        print(filtrado)
+        top_5 = list(filtrado.items())[:5]
+        for i, (aglomerado, porcentaje) in enumerate(top_5, 1):
+            print(f"{i}. {aglomerado}: {porcentaje}%")
 
 def  porcentajePorAglomerado(aglo,totales,criterio):  
         total = totales[aglo]
         cumplenCriterio = criterio[aglo]
         porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
-        print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
+        print(f"Aglomerado {str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
 
 def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valor2):
     columna = fila[campo]
