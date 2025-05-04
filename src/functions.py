@@ -341,9 +341,7 @@ def recorrer_archivo_codigo(archivo_diccionario:dict):
             if codigo not in ranking[anglomerado]:
                 ranking[anglomerado][codigo] = 0
             ranking[anglomerado][codigo] +=1 
-        print
     return ranking
-
 def filtrar_diccionario_con_estudio(ranking_dict:dict):
     filtrado = {}
     for provincia in ranking_dict:
@@ -468,4 +466,16 @@ def get_fecha_archivo_antiguo():
            aux_tri =int(a.name.split("_")[2][0])
            if aux_tri < trimestre:
                trimestre = aux_tri
-    print(f"{trimestre}/{anio}")
+    return (f"{trimestre}/{anio}")
+def get_fecha_archivo_nuevo():
+    anio = -1
+    trimestre = -1
+    path_datasets = ruta_datasets()
+    for a in path_datasets.glob("EPH*"):
+       aux_anio = int(a.name.split("_")[4])
+       if aux_anio >= anio:
+           anio = aux_anio
+           aux_tri =int(a.name.split("_")[2][0])
+           if aux_tri > trimestre:
+               trimestre = aux_tri
+    return (f"{trimestre}/{anio}")

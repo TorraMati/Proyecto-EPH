@@ -1,7 +1,11 @@
-import streamlit as st
 import os
 import sys
-sys.path.append(os.path.abspath("../../src"))
+import streamlit as st
+# Construcción correcta de la ruta
+ruta = os.path.abspath("../code/src")
+sys.path.append(ruta)
+
+
 import functions
 
 st.title("CARGA DE DATOS")
@@ -10,5 +14,5 @@ fechaInicio = functions.get_fecha_archivo_antiguo()
 fechaFin = functions.get_fecha_archivo_nuevo()
 
 st.write(
-    f"el sistema tiene informacion desde {fechaInicio} a {fechaFin}"
+    f"El sistema tiene información desde {fechaInicio} a {fechaFin}"
 )
