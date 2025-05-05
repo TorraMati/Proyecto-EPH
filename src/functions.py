@@ -451,7 +451,49 @@ def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
         porcentaje = (inq / total) * 100 if total > 0 else 0
         porcentajes.append((region, porcentaje, inq, total))
     porcentajes.sort(key=lambda x: x[1], reverse=True)
+       
+def obtener_niveles_estudios():
+    return {
+        '1': 'Primario incompleto',
+        '2': 'Primario completo',
+        '3': 'Secundario Incompleto',
+        '4': 'Secundario Completo',
+        '5': 'Superior universitario incompleto',
+        '6': 'Superior universitario Completo'
+    }       
         
+def tabla_dePersonas_mayores_x_nivel(archivo):
+    niveles = obtener_niveles_estudios()
+    conteo = {}  # mi diccionario con claves tupla: año-trim.
+    aglomeradoPedido = input("Ingrese aglomerado: ")
+    ok=False
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        for fila in lector:
+            if fila['AGLOMERADO'] == aglomeradoPedido:
+                ok=True
+                edad = int(fila['CH06'])
+                if edad >= 18:
+                    nivel = fila['NIVEL_ED']
+                    if int(nivel) <= 6:
+                        if nivel in niveles:
+                            anio = fila['ANO4']
+                            trimestre = fila['TRIMESTRE']
+                            clave = (anio, trimestre)
+                        if clave not in conteo:
+                            conteo[clave] = {nombre: 0 for nombre in niveles.values()}               
+                        aux_nivel = niveles[nivel]
+                        conteo[clave][aux_nivel] += 1
+    if(ok): 
+        print("Tabla de personas mayores según nivel de estudios:")
+        for clave, niveles_contados in conteo.items():
+            anio, trimestre = clave
+            print(f"Año: {anio}, Trimestre: {trimestre}")
+            for nivel, cantidad in niveles_contados.items():
+                print(f"{nivel}: {cantidad}")
+            print() 
+    else: print("No se encontra registrado el Aglomerado Pedido")    
+    
 #funciones streamlit
 
 def get_fecha_archivo_antiguo():
