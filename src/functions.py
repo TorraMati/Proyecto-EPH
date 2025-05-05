@@ -494,6 +494,34 @@ def tabla_dePersonas_mayores_x_nivel(archivo):
             print() 
     else: print("No se encontra registrado el Aglomerado Pedido") 
 
+def tabla_personas_mayores_con_secundario_incompleto_dos_aglomerados(archivo):
+    niveles = obtener_niveles_estudios()  
+    aglo1 = input("Ingrese primer aglomerado: ")
+    aglo2 = input("Ingrese segundo aglomerado: ")
+
+    datos = {aglo1: {'total_mayores': 0, 'sec_inc': 0}, aglo2: {'total_mayores': 0, 'sec_inc': 0}}
+
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        for fila in lector:
+            aglo = fila['AGLOMERADO']
+            if aglo == aglo1 or aglo == aglo2:
+                edad = int(fila['CH06'])
+                if edad >= 18:
+                    datos[aglo]['total_mayores'] += 1
+                    if fila['NIVEL_ED'] == "3":  
+                        datos[aglo]['sec_inc'] += 1
+
+    print("\nPorcentaje de personas mayores con secundario incompleto:")
+    for aglo in [aglo1, aglo2]:
+        total = datos[aglo]['total_mayores']
+        sec_inc = datos[aglo]['sec_inc']
+        if total > 0:
+            porcentaje = (sec_inc / total) * 100
+            print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({sec_inc}/{total})")
+        else:
+            print(f"Aglomerado {aglo}: No se encontraron personas mayores.")    
+
 def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
     año_buscado = input("Ingresá el año que querés analizar: ")
 
