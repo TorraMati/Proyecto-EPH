@@ -492,7 +492,55 @@ def tabla_dePersonas_mayores_x_nivel(archivo):
             for nivel, cantidad in niveles_contados.items():
                 print(f"{nivel}: {cantidad}")
             print() 
-    else: print("No se encontra registrado el Aglomerado Pedido")    
+    else: print("No se encontra registrado el Aglomerado Pedido") 
+
+def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
+    año_buscado = input("Ingresá el año que querés analizar: ")
+
+    trimestres = set()
+
+    with open(archivo, "r") as f:
+        lector = csv.DictReader(f, delimiter=";")
+        for fila in lector:
+            if fila["ANO4"] == año_buscado:
+                trimestres.add(fila["TRIMESTRE"])
+
+    if not trimestres:
+        print(f"No hay datos para el año {año_buscado}.")
+        return
+
+    ultimo_trimestre = max(trimestres)
+
+    totales = {}  
+    precarios = {} 
+
+    with open(archivo, "r") as f:
+        lector = csv.DictReader(f, delimiter=";")
+        for fila in lector:
+            if fila["ANO4"] == año_buscado and fila["TRIMESTRE"] == ultimo_trimestre:
+                aglo = fila["AGLOMERADO"]
+                techo = int(fila["V4"])
+
+                if aglo not in totales:
+                    totales[aglo] = 0
+                    precarios[aglo] = 0
+
+                totales[aglo] += 1
+
+                if 5 <= techo <= 7:
+                    precarios[aglo] += 1
+
+    porcentajes = {}
+    for aglo in totales:
+        porcentaje = (precarios[aglo] / totales[aglo]) * 100
+        porcentajes[aglo] = porcentaje
+
+    aglo_max = max(porcentajes, key=porcentajes.get)
+    aglo_min = min(porcentajes, key=porcentajes.get)
+
+    print(f"\nÚltimo trimestre del año {año_buscado}: {ultimo_trimestre}")
+    print(f"Aglomerado con mayor porcentaje de viviendas precarias: {aglo_max} ({porcentajes[aglo_max]:.2f}%)")
+    print(f"Aglomerado con menor porcentaje de viviendas precarias: {aglo_min} ({porcentajes[aglo_min]:.2f}%)")       
     
 #funciones streamlit
 
