@@ -22,9 +22,8 @@ Instrucciones para Ejecutar una Aplicación de Streamlit:
 Si no contas con streamlit descargado, en tu terminal escribe:
     pip install streamlit
 
-Navega hasta el directorio de la aplicación Streamlit con: cd code/streamlit/pages
+Navega hasta el directorio de la aplicación Streamlit con: cd streamlit
 
  Luego ejecuta en terminal: streamlit run inicio.py
-    o reemplaza inicio.py por la pagina que desees ejecutar.
 
 Dependencias: Asegúrate de que todas las bibliotecas que utiliza tu aplicación Streamlit estén instaladas en tu entorno Python. Si preferiste descargar las dependencias desde pip install -r requirements.txt, esto ya esta cubierto. 
