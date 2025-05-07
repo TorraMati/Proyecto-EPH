@@ -40,7 +40,8 @@ str_prov = {
 
 def ruta_datasets():
     return Path.cwd()/".."/ "datasets"
-
+def ruta_stremlit_datasets():
+    return Path.cwd()/ "datasets"
 def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     """Crea un archivo con el nombre que esta en nombre_total 
     en base al nombre de los archivos recibido"""
@@ -451,149 +452,31 @@ def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
         porcentaje = (inq / total) * 100 if total > 0 else 0
         porcentajes.append((region, porcentaje, inq, total))
     porcentajes.sort(key=lambda x: x[1], reverse=True)
-       
-def obtener_niveles_estudios():
-    return {
-        '1': 'Primario incompleto',
-        '2': 'Primario completo',
-        '3': 'Secundario Incompleto',
-        '4': 'Secundario Completo',
-        '5': 'Superior universitario incompleto',
-        '6': 'Superior universitario Completo'
-    }       
         
-def tabla_dePersonas_mayores_x_nivel(archivo):
-    niveles = obtener_niveles_estudios()
-    conteo = {}  # mi diccionario con claves tupla: año-trim.
-    aglomeradoPedido = input("Ingrese aglomerado: ")
-    ok=False
-    with open(archivo, "r") as arch:
-        lector = csv.DictReader(arch, delimiter=";")
-        for fila in lector:
-            if fila['AGLOMERADO'] == aglomeradoPedido:
-                ok=True
-                edad = int(fila['CH06'])
-                if edad >= 18:
-                    nivel = fila['NIVEL_ED']
-                    if int(nivel) <= 6:
-                        if nivel in niveles:
-                            anio = fila['ANO4']
-                            trimestre = fila['TRIMESTRE']
-                            clave = (anio, trimestre)
-                        if clave not in conteo:
-                            conteo[clave] = {nombre: 0 for nombre in niveles.values()}               
-                        aux_nivel = niveles[nivel]
-                        conteo[clave][aux_nivel] += 1
-    if(ok): 
-        print("Tabla de personas mayores según nivel de estudios:")
-        for clave, niveles_contados in conteo.items():
-            anio, trimestre = clave
-            print(f"Año: {anio}, Trimestre: {trimestre}")
-            for nivel, cantidad in niveles_contados.items():
-                print(f"{nivel}: {cantidad}")
-            print() 
-    else: print("No se encontra registrado el Aglomerado Pedido") 
-
-def tabla_personas_mayores_con_secundario_incompleto_dos_aglomerados(archivo):
-    niveles = obtener_niveles_estudios()  
-    aglo1 = input("Ingrese primer aglomerado: ")
-    aglo2 = input("Ingrese segundo aglomerado: ")
-
-    datos = {aglo1: {'total_mayores': 0, 'sec_inc': 0}, aglo2: {'total_mayores': 0, 'sec_inc': 0}}
-
-    with open(archivo, "r") as arch:
-        lector = csv.DictReader(arch, delimiter=";")
-        for fila in lector:
-            aglo = fila['AGLOMERADO']
-            if aglo == aglo1 or aglo == aglo2:
-                edad = int(fila['CH06'])
-                if edad >= 18:
-                    datos[aglo]['total_mayores'] += 1
-                    if fila['NIVEL_ED'] == "3":  
-                        datos[aglo]['sec_inc'] += 1
-
-    print("\nPorcentaje de personas mayores con secundario incompleto:")
-    for aglo in [aglo1, aglo2]:
-        total = datos[aglo]['total_mayores']
-        sec_inc = datos[aglo]['sec_inc']
-        if total > 0:
-            porcentaje = (sec_inc / total) * 100
-            print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({sec_inc}/{total})")
-        else:
-            print(f"Aglomerado {aglo}: No se encontraron personas mayores.")    
-
-def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
-    año_buscado = input("Ingresá el año que querés analizar: ")
-
-    trimestres = set()
-
-    with open(archivo, "r") as f:
-        lector = csv.DictReader(f, delimiter=";")
-        for fila in lector:
-            if fila["ANO4"] == año_buscado:
-                trimestres.add(fila["TRIMESTRE"])
-
-    if not trimestres:
-        print(f"No hay datos para el año {año_buscado}.")
-        return
-
-    ultimo_trimestre = max(trimestres)
-
-    totales = {}  
-    precarios = {} 
-
-    with open(archivo, "r") as f:
-        lector = csv.DictReader(f, delimiter=";")
-        for fila in lector:
-            if fila["ANO4"] == año_buscado and fila["TRIMESTRE"] == ultimo_trimestre:
-                aglo = fila["AGLOMERADO"]
-                techo = int(fila["V4"])
-
-                if aglo not in totales:
-                    totales[aglo] = 0
-                    precarios[aglo] = 0
-
-                totales[aglo] += 1
-
-                if 5 <= techo <= 7:
-                    precarios[aglo] += 1
-
-    porcentajes = {}
-    for aglo in totales:
-        porcentaje = (precarios[aglo] / totales[aglo]) * 100
-        porcentajes[aglo] = porcentaje
-
-    aglo_max = max(porcentajes, key=porcentajes.get)
-    aglo_min = min(porcentajes, key=porcentajes.get)
-
-    print(f"\nÚltimo trimestre del año {año_buscado}: {ultimo_trimestre}")
-    print(f"Aglomerado con mayor porcentaje de viviendas precarias: {aglo_max} ({porcentajes[aglo_max]:.2f}%)")
-    print(f"Aglomerado con menor porcentaje de viviendas precarias: {aglo_min} ({porcentajes[aglo_min]:.2f}%)")       
-    
 #funciones streamlit
 
 def get_fecha_archivo_antiguo():
     anio = 9999
     trimestre = 9999
-    path_datasets = ruta_datasets()
-
+    path_datasets = ruta_stremlit_datasets()
     for a in path_datasets.glob("EPH*"):
        aux_anio = int(a.name.split("_")[4])
        if aux_anio < anio:
-           anio = aux_anio
-           aux_tri =int(a.name.split("_")[2][0])
-           if aux_tri < trimestre:
-               trimestre = aux_tri
+            anio = aux_anio
+            aux_tri =int(a.name.split("_")[2][0])
+            if aux_tri < trimestre:
+                trimestre = aux_tri
     return (f"{trimestre}/{anio}")
 def get_fecha_archivo_nuevo():
     anio = -1
     trimestre = -1
-    path_datasets = ruta_datasets()
+    path_datasets = ruta_stremlit_datasets()
     for a in path_datasets.glob("EPH*"):
-       aux_anio = int(a.name.split("_")[4])
-       if aux_anio >= anio:
-           anio = aux_anio
-           aux_tri =int(a.name.split("_")[2][0])
-           if aux_tri > trimestre:
-               trimestre = aux_tri
+        print(a)
+        aux_anio = int(a.name.split("_")[4])
+        if aux_anio >= anio:
+            anio = aux_anio
+            aux_tri =int(a.name.split("_")[2][0])
+            if aux_tri > trimestre:
+                trimestre = aux_tri
     return (f"{trimestre}/{anio}")

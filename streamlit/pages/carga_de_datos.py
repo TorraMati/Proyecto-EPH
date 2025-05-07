@@ -2,7 +2,7 @@ import os
 import sys
 import streamlit as st
 # Construcción correcta de la ruta
-ruta = os.path.abspath("../../src")
+ruta = os.path.abspath("../code/src")
 sys.path.append(ruta)
 
 
