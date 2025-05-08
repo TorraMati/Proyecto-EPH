@@ -2,6 +2,7 @@ from pathlib import Path
 import csv
 import math
 import columnas
+import constantes
 
 # Funciones generales
 
@@ -167,7 +168,7 @@ def menos_desocupacion(archivo):
         csv_reader = csv.DictReader(arch,delimiter= ";")
         contador_dict = recorrer_archivo_desocupacion(csv_reader)
         anio_c,tri_c = el_menor_desocupacion(contador_dict)
-        print(f"el año con menor pobresa es {anio_c} en el trimestre {tri_c}")
+        print(f"el año con menor pobreza es {anio_c} en el trimestre {tri_c}")
         
 def recorrer_archivo_codigo(archivo_diccionario:dict):
     ranking ={}
@@ -190,7 +191,7 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
             if ranking_dict[provincia][codigo] >= 2:
                 cumple+=1
             total += 1
-        filtrado[columnas.str_prov[provincia]] = porcentaje_universal(total,cumple)
+        filtrado[constantes.str_prov[provincia]] = porcentaje_universal(total,cumple)
     return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
 
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
@@ -208,7 +209,7 @@ def  porcentajePorAglomerado(aglo,totales,criterio):
         total = totales[aglo]
         cumplenCriterio = criterio[aglo]
         porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
-        print(f"Aglomerado {columnas.str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
+        print(f"Aglomerado {constantes.str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
 
 def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valor2):
     columna = fila[campo]
