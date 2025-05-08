@@ -161,11 +161,10 @@ def el_menor_desocupacion(contador:dict):
                     cant_min = cantAux
     return anio_c,tri_c
 def menos_desocupacion(archivo):
-    with open(archivo,"r") as arch:
-        csv_reader = csv.DictReader(arch,delimiter= ";")
-        contador_dict = recorrer_archivo_desocupacion(csv_reader)
-        anio_c,tri_c = el_menor_desocupacion(contador_dict)
-        print(f"el año con menor pobreza es {anio_c} en el trimestre {tri_c}")
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    contador_dict = recorrer_archivo_desocupacion(dict)
+    anio_c,tri_c = el_menor_desocupacion(contador_dict)
+    print(f"el año con menor pobreza es {anio_c} en el trimestre {tri_c}")
         
 def recorrer_archivo_codigo(archivo_diccionario:dict):
     ranking ={}
