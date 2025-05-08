@@ -191,15 +191,14 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
     return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
 
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
-    with open(archivo,"r") as arch:
-        csv_reader = csv.DictReader(arch,delimiter= ";")
-        ranking_dict = recorrer_archivo_codigo(csv_reader)
-        filtrado = filtrar_diccionario_con_estudio(ranking_dict)
-        print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
-        "ocupantes con estudios universitarios o superiores finalizados")
-        top_5 = list(filtrado.items())[:5]
-        for i, (aglomerado, porcentaje) in enumerate(top_5, 1):
-            print(f"{i}. {aglomerado}: {porcentaje}%")
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    ranking_dict = recorrer_archivo_codigo(dict)
+    filtrado = filtrar_diccionario_con_estudio(ranking_dict)
+    print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
+    "ocupantes con estudios universitarios o superiores finalizados")
+    top_5 = list(filtrado.items())[:5]
+    for i, (aglomerado, porcentaje) in enumerate(top_5, 1):
+        print(f"{i}. {aglomerado}: {porcentaje}%")
 
 def  porcentajePorAglomerado(aglo,totales,criterio):  
         total = totales[aglo]
