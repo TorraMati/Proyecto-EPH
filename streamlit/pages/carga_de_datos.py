@@ -17,4 +17,4 @@ st.write(
     f"El sistema tiene información desde {fechaInicio} a {fechaFin}"
 )
 
-st.button("forzar actualizacion",on_clicks=functions.forzar_actualizacion(),key = "actualizacion")
+st.button("Haz clic aquí", on_click=functions.forzar_actualizacion())
