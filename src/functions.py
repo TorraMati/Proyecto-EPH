@@ -233,28 +233,27 @@ def porcentaje_propietarios_por_aglomerado(archivo):
         porcentajePorAglomerado(aglo,totales,propietarios)
 
 def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
-    with open(archivo, "r") as arch:
-        lector = csv.DictReader(arch, delimiter=";")
-        contador = {}
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    contador = {}
 
-        for fila in lector:
-            aglo = fila["AGLOMERADO"]
-            ocupantes = int(fila["IX_TOT"])
-            tiene_baño = int(fila["IV8"]) == 1
+    for fila in dict:
+        aglo = fila["AGLOMERADO"]
+        ocupantes = int(fila["IX_TOT"])
+        tiene_baño = int(fila["IV8"]) == 1
 
-            if ocupantes > 2 and not tiene_baño:
-                if aglo in contador:
-                    contador[aglo] += 1
-                else:
-                    contador[aglo] = 1
+        if ocupantes > 2 and not tiene_baño:
+            if aglo in contador:
+                contador[aglo] += 1
+            else:
+                contador[aglo] = 1
 
-        if contador:
-            aglo_max = max(contador, key=contador.get)
-            cantidad = contador[aglo_max]
-            print(f"Aglomerado con más viviendas con más de dos ocupantes y sin baño:")
-            print(f"Aglomerado {aglo_max} con {cantidad} viviendas")
-        else:
-            print("No se encontraron viviendas con más de dos ocupantes y sin baño.")              
+    if contador:
+        aglo_max = max(contador, key=contador.get)
+        cantidad = contador[aglo_max]
+        print(f"Aglomerado con más viviendas con más de dos ocupantes y sin baño:")
+        print(f"Aglomerado {aglo_max} con {cantidad} viviendas")
+    else:
+        print("No se encontraron viviendas con más de dos ocupantes y sin baño.")              
 
 def  porcentaje_personas_nivelUniversitario_superior(archivo):
     with open(archivo, "r") as arch:
