@@ -51,6 +51,7 @@ def escribir_archivo(archivo, encabezado, datos):
         csv_writer.writerows(datos)
 
 def total_trimestre(archivo, año, trimestre):
+    """retorna el total de la poblacion encuestada en el año y trimestre recibidos"""
     dict, encabezado = abrir_archivo_diccionario(archivo)
     total = 0
     for line in dict:
@@ -62,15 +63,11 @@ def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
     """retorna el porcentaje que representa la cantidad recibida 
     en relacion al total del archivo (truncado a 2 decimales)"""
     total = total_trimestre(archivo, año, trimestre)
-    try:
-        porcentaje = (cantidad / total) * 100
-        #trunca el total a 2 decimales
-        porcentaje = math.trunc(porcentaje * 100) / 100
-    except ZeroDivisionError:
-        porcentaje = None
-    return porcentaje
+    return porcentaje_universal(total, cantidad)
 
 def porcentaje_universal(total,cantidad):
+    """recibe los valores total y cantidad y retorna el porcentaje 
+    que representa cantidad sobre total (truncado a 2 decimales)"""
     try:
         porcentaje = (cantidad / total) * 100
         #trunca el total a 2 decimales
