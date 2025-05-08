@@ -452,7 +452,151 @@ def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
         porcentaje = (inq / total) * 100 if total > 0 else 0
         porcentajes.append((region, porcentaje, inq, total))
     porcentajes.sort(key=lambda x: x[1], reverse=True)
+       
+       
+def obtener_niveles_estudios():
+    return {
+        '1': 'Primario incompleto',
+        '2': 'Primario completo',
+        '3': 'Secundario Incompleto',
+        '4': 'Secundario Completo',
+        '5': 'Superior universitario incompleto',
+        '6': 'Superior universitario Completo'
+    }       
         
+def tabla_dePersonas_mayores_x_nivel(archivo):
+    niveles = obtener_niveles_estudios()
+    conteo = {}  # mi diccionario con claves tupla: año-trim.
+    aglomeradoPedido = input("Ingrese aglomerado: ")
+    ok=False
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        for fila in lector:
+            if fila['AGLOMERADO'] == aglomeradoPedido:
+                ok=True
+                edad = int(fila['CH06'])
+                if edad >= 18:
+                    nivel = fila['NIVEL_ED']
+                    if int(nivel) <= 6:
+                        if nivel in niveles:
+                            anio = fila['ANO4']
+                            trimestre = fila['TRIMESTRE']
+                            clave = (anio, trimestre)
+                        if clave not in conteo:
+                            conteo[clave] = {nombre: 0 for nombre in niveles.values()}               
+                        aux_nivel = niveles[nivel]
+                        conteo[clave][aux_nivel] += 1
+    if(ok): 
+        print("Tabla de personas mayores según nivel de estudios:")
+        for clave, niveles_contados in conteo.items():
+            anio, trimestre = clave
+            print(f"Año: {anio}, Trimestre: {trimestre}")
+            for nivel, cantidad in niveles_contados.items():
+                print(f"{nivel}: {cantidad}")
+            print() 
+    else: print("No se encontra registrado el Aglomerado Pedido") 
+
+def tabla_personas_mayores_con_secundario_incompleto_dos_aglomerados(archivo):
+    niveles = obtener_niveles_estudios()  
+    aglo1 = input("Ingrese primer aglomerado: ")
+    aglo2 = input("Ingrese segundo aglomerado: ")
+
+    datos = {aglo1: {'total_mayores': 0, 'sec_inc': 0}, aglo2: {'total_mayores': 0, 'sec_inc': 0}}
+
+    with open(archivo, "r") as arch:
+        lector = csv.DictReader(arch, delimiter=";")
+        for fila in lector:
+            aglo = fila['AGLOMERADO']
+            if aglo == aglo1 or aglo == aglo2:
+                edad = int(fila['CH06'])
+                if edad >= 18:
+                    datos[aglo]['total_mayores'] += 1
+                    if fila['NIVEL_ED'] == "3":  
+                        datos[aglo]['sec_inc'] += 1
+
+    print("\nPorcentaje de personas mayores con secundario incompleto:")
+    for aglo in [aglo1, aglo2]:
+        total = datos[aglo]['total_mayores']
+        sec_inc = datos[aglo]['sec_inc']
+        if total > 0:
+            porcentaje = (sec_inc / total) * 100
+            print(f"Aglomerado {aglo}: {porcentaje:.2f}% ({sec_inc}/{total})")
+        else:
+            print(f"Aglomerado {aglo}: No se encontraron personas mayores.")    
+
+def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
+    año_buscado = input("Ingresá el año que querés analizar: ")
+    trimestres = set()
+    with open(archivo, "r") as f:
+        lector = csv.DictReader(f, delimiter=";")
+        for fila in lector:
+            if fila["ANO4"] == año_buscado:
+                trimestres.add(fila["TRIMESTRE"])
+    if not trimestres:
+        print(f"No hay datos para el año {año_buscado}.")
+        return
+    ultimo_trimestre = max(trimestres)
+    totales = {}  
+    precarios = {} 
+    with open(archivo, "r") as f:
+        lector = csv.DictReader(f, delimiter=";")
+        for fila in lector:
+            if fila["ANO4"] == año_buscado and fila["TRIMESTRE"] == ultimo_trimestre:
+                aglo = fila["AGLOMERADO"]
+                techo = int(fila["V4"])
+
+                if aglo not in totales:
+                    totales[aglo] = 0
+                    precarios[aglo] = 0
+                totales[aglo] += 1
+                
+                if 5 <= techo <= 7:
+                    precarios[aglo] += 1
+    porcentajes = {}
+    for aglo in totales:
+        porcentaje = (precarios[aglo] / totales[aglo]) * 100
+        porcentajes[aglo] = porcentaje
+
+    aglo_max = max(porcentajes, key=porcentajes.get)
+    aglo_min = min(porcentajes, key=porcentajes.get)
+
+    print(f"\nÚltimo trimestre del año {año_buscado}: {ultimo_trimestre}")
+    print(f"Aglomerado con mayor porcentaje de viviendas precarias: {aglo_max} ({porcentajes[aglo_max]:.2f}%)")
+    print(f"Aglomerado con menor porcentaje de viviendas precarias: {aglo_min} ({porcentajes[aglo_min]:.2f}%)") 
+
+#A partir de la información del último trimestre almacenado en el sistema se debe
+#retornar para cada aglomerado el porcentaje de jubilados que vivan en una vivienda
+#con CONDICION_DE_HABITABILIDAD insuficiente.       
+  # !!! el tema es que condicion habitabilidad esta en archivo hogar y cat_INAC(jubilados) esta en archivo individuos, consultar mañana -------
+def  porcentaje_jubilados_HabitabilidadInsuficiente_x_Aglomerado(archivo):
+    trimestres = set()       
+    totalJubilados={}
+    Insuficientes={} 
+    
+    with open(archivo, "r") as f:
+        lector = csv.DictReader(f, delimiter=";")   
+        for fila in lector:
+            trimestres.add(fila["TRIMESTRE"])
+        ultimo_trimestre = max(trimestres)
+        
+        with open(archivo, "r") as f:
+            lector = csv.DictReader(f, delimiter=";")
+            for fila in lector:
+                if fila["TRIMESTRE"] == ultimo_trimestre and fila["CAT_INAC"] == "1":
+                    aglo = fila["AGLOMERADO"]
+                    if aglo not in totalJubilados:
+                        totalJubilados[aglo] = 0
+                        Insuficientes[aglo] = 0
+                    totalJubilados[aglo] += 1 
+                    if fila["CONDICION_DE_HABITABILIDAD"] == "INSUFICIENTE":
+                        Insuficientes[aglo]+=1
+    porcentajes = {}
+    print(f"\nÚltimo trimestre almacenado en sistema: {ultimo_trimestre}")
+    for aglo in totalJubilados:
+        porcentaje = (Insuficientes[aglo] / totalJubilados[aglo]) * 100 if totalJubilados[aglo] > 0 else 0
+        porcentajes[aglo] = porcentaje
+        print(f"\nPorcentaje de este Aglomerado: {porcentaje}")
+
 #funciones streamlit
 
 def get_fecha_archivo_antiguo():
