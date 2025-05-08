@@ -624,3 +624,5 @@ def get_fecha_archivo_nuevo():
             if aux_tri > trimestre:
                 trimestre = aux_tri
     return (f"{trimestre}/{anio}")
+def forzar_actualizacion():
+    
