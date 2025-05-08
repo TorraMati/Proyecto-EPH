@@ -1,0 +1,140 @@
+import functions
+
+def agregar_columna(archivo, funcion):
+    """Recibe un archivo y una funcion y escribe al archivo 
+    los datos en base a la funcion recibida"""
+    dict, encabezado = functions.abrir_archivo_diccionario(archivo)
+    datos = funcion(dict, encabezado)
+    functions.escribir_archivo (archivo, encabezado, datos)
+
+# Funciones para agregar columnas al archivo hogares
+
+def agregar_columna_TIPO_HOGAR(dict, encabezado):
+    encabezado += ["TIPO_HOGAR"]
+    datos = []
+    for line in dict:
+        cantidad_de_habitantes = int(line["IX_TOT"])
+        if (cantidad_de_habitantes == 1):
+            line["TIPO_HOGAR"] = "Unipersonal"
+        elif (cantidad_de_habitantes <= 4):
+            line["TIPO_HOGAR"] = "Nuclear"
+        else:
+            line["TIPO_HOGAR"] = "Extendido"
+        datos.append(line)
+    return datos
+
+def agregar_columna_MATERIAL_TECHUMBRE(dict, encabezado):
+    encabezado += ["MATERIAL_TECHUMBRE"]
+    datos = []
+    for line in dict:
+        cantidad_de_habitantes = int(line["V4"])
+        if (cantidad_de_habitantes <= 4):
+            line["MATERIAL_TECHUMBRE"] = "Material durable"
+        elif (cantidad_de_habitantes <= 7):
+            line["MATERIAL_TECHUMBRE"] = "Material precario"
+        else:
+            line["MATERIAL_TECHUMBRE"] = "No aplica"
+        datos.append(line)
+    return datos
+
+def agregar_columna_DENSIDAD_HOGAR(dict, encabezado):
+    encabezado += ["DENSIDAD_HOGAR"]
+    datos = []
+    for line in dict:
+        habitantes_por_habitaciones = -1 if not int(line["II1"]) else int(line["IX_TOT"]) / int(line["II1"])
+        if (habitantes_por_habitaciones == -1):
+            line["DENSIDAD_HOGAR"] = "No aplicable"
+        elif (habitantes_por_habitaciones < 1):
+            line["DENSIDAD_HOGAR"] = "Bajo"
+        elif (habitantes_por_habitaciones <= 2):
+            line["DENSIDAD_HOGAR"] = "Medio"
+        else:
+            line["DENSIDAD_HOGAR"] = "Alto"
+        datos.append(line)
+    return datos
+
+def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
+    encabezado += ["CONDICION_DE_HABITABILIDAD"]
+    datos = []
+    for line in dict:
+        tiene_agua = int(line["IV6"]) == 1
+        tiene_banio = int(line["IV8"]) == 1
+        banio_fuera_del_terreno = int(line["IV9"]) == 3
+        desague_precario = int(line["IV11"]) in [3, 4]
+        techo_precario = line["MATERIAL_TECHUMBRE"] == "Material precario"
+        piso_precario = int(line["IV3"]) == 3
+        if not tiene_agua or not tiene_banio or banio_fuera_del_terreno or desague_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Insuficiente"
+        elif techo_precario or piso_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Regular"
+        elif tiene_agua and tiene_banio and not techo_precario:
+            line["CONDICION_DE_HABITABILIDAD"] = "Saludable"
+        else:
+            line["CONDICION_DE_HABITABILIDAD"] = "Buena"
+
+        datos.append(line)
+    return datos
+
+# Funciones para agregar columnas al archivo individuos
+
+def agregar_columna_CH04_str(dict, encabezado):
+    encabezado += ["CH04_str"]
+    datos = []
+    for line in dict:
+        if (line["CH04"] == "1"):
+            line["CH04_str"] = "hombre"
+        else:
+            line["CH04_str"] = "mujer"
+        datos.append(line)
+    return datos
+
+def agregar_columna_NIVEL_ED_str(dict, encabezado):
+    encabezado += ["NIVEL_ED_str"]
+    datos = []
+    for line in dict:
+        match line["NIVEL_ED"]:
+            case "1":
+                line["NIVEL_ED_str"] = "Primario incompleto"
+            case "2":
+                line["NIVEL_ED_str"] = "Primario completo"
+            case "3":
+                line["NIVEL_ED_str"] = "Secundario incompleto"
+            case "4":
+                line["NIVEL_ED_str"] = "Secundario completo"
+            case "5":
+                line["NIVEL_ED_str"] = "Superior o universitario"
+            case "6":
+                line["NIVEL_ED_str"] = "Superior o universitario"
+            case "7":
+                line["NIVEL_ED_str"] = "Sin informacion"
+            case "9":
+                line["NIVEL_ED_str"] = "Sin informacion"
+        datos.append(line)
+    return datos
+
+def agregar_columna_CONDICION_LABORAL(dict, encabezado):
+    encabezado += ["CONDICION_LABORAL"]
+    datos = []
+    for line in dict:
+        match line["ESTADO"]:
+            case "1":
+                line["CONDICION_LABORAL"] = functions.tipo_de_ocupado(line["CAT_OCUP"])
+            case "2":
+                line["CONDICION_LABORAL"] = "Desocupado"
+            case "3":
+                line["CONDICION_LABORAL"] = "Inactivo"
+            case "4":
+                line["CONDICION_LABORAL"] = "Fuera de categoría/sin información"
+            case "0":
+                line["CONDICION_LABORAL"] = "Sin información"
+        datos.append(line)
+    return datos
+    
+def agregar_columna_UNIVERSITARIO(dict,encabezado):
+    encabezado += ["UNIVERSITARIO"]
+    datos = []
+    for line in dict:
+        line["UNIVERSITARIO"] = functions.condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
+        datos.append(line)
+    return(datos)
+
