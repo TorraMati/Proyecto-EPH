@@ -221,14 +221,13 @@ def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valo
             if criterio in [valor1]:
                 cumplenCriterio[columna]+=1
 def porcentaje_propietarios_por_aglomerado(archivo):
-    with open(archivo, "r") as arch:
-        lector = csv.DictReader(arch, delimiter=";")
-        totales = {}
-        propietarios = {}
-        campo="AGLOMERADO"
-        for fila in lector:
-            tenencia = fila["II7"]
-            procesar_columna(fila,campo,tenencia,totales,propietarios,"1","2")
+    dict, encabezado = abrir_archivo_diccionario(archivo)
+    totales = {}
+    propietarios = {}
+    campo="AGLOMERADO"
+    for fila in dict:
+        tenencia = fila["II7"]
+        procesar_columna(fila,campo,tenencia,totales,propietarios,"1","2")
     print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
     for aglo in sorted(totales.keys()):
         porcentajePorAglomerado(aglo,totales,propietarios)
