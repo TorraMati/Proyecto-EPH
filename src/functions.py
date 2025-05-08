@@ -1,47 +1,16 @@
 from pathlib import Path
 import csv
 import math
-# Constantes
-str_prov = {
-    "2": "Gran La Plata",
-    "3": "Bahía Blanca - Cerri",
-    "4": "Gran Rosario",
-    "5": "Gran Santa Fé",
-    "6": "Gran Paraná",
-    "7": "Posadas",
-    "8": "Gran Resistencia",
-    "9": "Comodoro Rivadavia - Rada Tilly",
-    "10": "Gran Mendoza",
-    "12": "Corrientes",
-    "13": "Gran Córdoba",
-    "14": "Concordia",
-    "15": "Formosa",
-    "17": "Neuquén – Plottier",
-    "18": "Santiago del Estero - La Banda",
-    "19": "Jujuy - Palpalá",
-    "20": "Río Gallegos",
-    "22": "Gran Catamarca",
-    "23": "Gran Salta",
-    "25": "La Rioja",
-    "26": "Gran San Luis",
-    "27": "Gran San Juan",
-    "29": "Gran Tucumán - Tafí Viejo",
-    "30": "Santa Rosa – Toay",
-    "31": "Ushuaia - Río Grande",
-    "32": "Ciudad Autónoma de Buenos Aires",
-    "33": "Partidos del GBA",
-    "34": "Mar del Plata",
-    "36": "Río Cuarto",
-    "38": "San Nicolás – Villa Constitución",
-    "91": "Rawson – Trelew",
-    "93": "Viedma – Carmen de Patagones"
-}
+import columnas
+
 # Funciones generales
 
 def ruta_datasets():
     return Path.cwd()/".."/ "datasets"
+
 def ruta_stremlit_datasets():
     return Path.cwd()/ "datasets"
+
 def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     """Crea un archivo con el nombre que esta en nombre_total 
     en base al nombre de los archivos recibido"""
@@ -80,14 +49,6 @@ def escribir_archivo(archivo, encabezado, datos):
               del fila[None]
         csv_writer.writerows(datos)
 
-def agregar_columna(archivo, funcion):
-    """Recibe un archivo y una funcion y escribe al archivo 
-    los datos en base a la funcion recibida"""
-    dict, encabezado = abrir_archivo_diccionario(archivo)
-    datos = funcion(dict, encabezado)
-    escribir_archivo (archivo, encabezado, datos)
-
-
 def total_trimestre(archivo, año, trimestre):
     dict, encabezado = abrir_archivo_diccionario(archivo)
     total = 0
@@ -107,6 +68,7 @@ def porcentaje_del_trimestre(archivo, cantidad, año, trimestre):
     except ZeroDivisionError:
         porcentaje = None
     return porcentaje
+
 def porcentaje_universal(total,cantidad):
     try:
         porcentaje = (cantidad / total) * 100
@@ -115,6 +77,7 @@ def porcentaje_universal(total,cantidad):
     except ZeroDivisionError:
         porcentaje = None
     return porcentaje
+
 # Funciones del notebook 
 
 def ruta_dataset_hogar():
@@ -125,72 +88,6 @@ def crear_total_hogar(ruta_dataset):
     los trimestres en el directorio datasets"""
     return crear_total(ruta_dataset,"usu_hogar_total.csv","usu_hogar_*")
 
-def agregar_columna_TIPO_HOGAR(dict, encabezado):
-    encabezado += ["TIPO_HOGAR"]
-    datos = []
-    for line in dict:
-        cantidad_de_habitantes = int(line["IX_TOT"])
-        if (cantidad_de_habitantes == 1):
-            line["TIPO_HOGAR"] = "Unipersonal"
-        elif (cantidad_de_habitantes <= 4):
-            line["TIPO_HOGAR"] = "Nuclear"
-        else:
-            line["TIPO_HOGAR"] = "Extendido"
-        datos.append(line)
-    return datos
-
-def agregar_columna_MATERIAL_TECHUMBRE(dict, encabezado):
-    encabezado += ["MATERIAL_TECHUMBRE"]
-    datos = []
-    for line in dict:
-        cantidad_de_habitantes = int(line["V4"])
-        if (cantidad_de_habitantes <= 4):
-            line["MATERIAL_TECHUMBRE"] = "Material durable"
-        elif (cantidad_de_habitantes <= 7):
-            line["MATERIAL_TECHUMBRE"] = "Material precario"
-        else:
-            line["MATERIAL_TECHUMBRE"] = "No aplica"
-        datos.append(line)
-    return datos
-
-def agregar_columna_DENSIDAD_HOGAR(dict, encabezado):
-    encabezado += ["DENSIDAD_HOGAR"]
-    datos = []
-    for line in dict:
-        habitantes_por_habitaciones = -1 if not int(line["II1"]) else int(line["IX_TOT"]) / int(line["II1"])
-        if (habitantes_por_habitaciones == -1):
-            line["DENSIDAD_HOGAR"] = "No aplicable"
-        elif (habitantes_por_habitaciones < 1):
-            line["DENSIDAD_HOGAR"] = "Bajo"
-        elif (habitantes_por_habitaciones <= 2):
-            line["DENSIDAD_HOGAR"] = "Medio"
-        else:
-            line["DENSIDAD_HOGAR"] = "Alto"
-        datos.append(line)
-    return datos
-
-def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
-    encabezado += ["CONDICION_DE_HABITABILIDAD"]
-    datos = []
-    for line in dict:
-        tiene_agua = int(line["IV6"]) == 1
-        tiene_banio = int(line["IV8"]) == 1
-        banio_fuera_del_terreno = int(line["IV9"]) == 3
-        desague_precario = int(line["IV11"]) in [3, 4]
-        techo_precario = line["MATERIAL_TECHUMBRE"] == "Material precario"
-        piso_precario = int(line["IV3"]) == 3
-        if not tiene_agua or not tiene_banio or banio_fuera_del_terreno or desague_precario:
-            line["CONDICION_DE_HABITABILIDAD"] = "Insuficiente"
-        elif techo_precario or piso_precario:
-            line["CONDICION_DE_HABITABILIDAD"] = "Regular"
-        elif tiene_agua and tiene_banio and not techo_precario:
-            line["CONDICION_DE_HABITABILIDAD"] = "Saludable"
-        else:
-            line["CONDICION_DE_HABITABILIDAD"] = "Buena"
-
-        datos.append(line)
-    return datos
-
 # Funciones del notebook individuos
 def crear_total_individual(ruta_dataset):
     """Crea el archivo con los datos de individuos de todos 
@@ -198,40 +95,6 @@ def crear_total_individual(ruta_dataset):
     
     return crear_total(ruta_dataset,"usu_individual_total.csv","usu_individual_*")
 
-def agregar_columna_CH04_str(dict, encabezado):
-    encabezado += ["CH04_str"]
-    datos = []
-    for line in dict:
-        if (line["CH04"] == "1"):
-            line["CH04_str"] = "hombre"
-        else:
-            line["CH04_str"] = "mujer"
-        datos.append(line)
-    return datos
-
-def agregar_columna_NIVEL_ED_str(dict, encabezado):
-    encabezado += ["NIVEL_ED_str"]
-    datos = []
-    for line in dict:
-        match line["NIVEL_ED"]:
-            case "1":
-                line["NIVEL_ED_str"] = "Primario incompleto"
-            case "2":
-                line["NIVEL_ED_str"] = "Primario completo"
-            case "3":
-                line["NIVEL_ED_str"] = "Secundario incompleto"
-            case "4":
-                line["NIVEL_ED_str"] = "Secundario completo"
-            case "5":
-                line["NIVEL_ED_str"] = "Superior o universitario"
-            case "6":
-                line["NIVEL_ED_str"] = "Superior o universitario"
-            case "7":
-                line["NIVEL_ED_str"] = "Sin informacion"
-            case "9":
-                line["NIVEL_ED_str"] = "Sin informacion"
-        datos.append(line)
-    return datos
 
 def tipo_de_ocupado (CAT_OCUP):
     """Recibe la celda CAT_OCUP y determina si el individuo es ocupado autonomo o dependiente"""
@@ -240,23 +103,7 @@ def tipo_de_ocupado (CAT_OCUP):
         return "Ocupado autónomo"
     else:
         return "Ocupado dependiente"
-def agregar_columna_CONDICION_LABORAL(dict, encabezado):
-    encabezado += ["CONDICION_LABORAL"]
-    datos = []
-    for line in dict:
-        match line["ESTADO"]:
-            case "1":
-                line["CONDICION_LABORAL"] = tipo_de_ocupado(line["CAT_OCUP"])
-            case "2":
-                line["CONDICION_LABORAL"] = "Desocupado"
-            case "3":
-                line["CONDICION_LABORAL"] = "Inactivo"
-            case "4":
-                line["CONDICION_LABORAL"] = "Fuera de categoría/sin información"
-            case "0":
-                line["CONDICION_LABORAL"] = "Sin información"
-        datos.append(line)
-    return datos
+
 def condicion_universitario(edad, nivel, termino):
     if (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
         return 1 
@@ -264,15 +111,6 @@ def condicion_universitario(edad, nivel, termino):
         return 0  
     else:
         return 2  
-def agregar_columna_UNIVERSITARIO(dict,encabezado):
-    encabezado += ["UNIVERSITARIO"]
-    datos = []
-    for line in dict:
-        line["UNIVERSITARIO"] = condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
-        datos.append(line)
-    return(datos)
-
-
 
 # Funciones de consulta al dataset principal
 
@@ -352,7 +190,7 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
             if ranking_dict[provincia][codigo] >= 2:
                 cumple+=1
             total += 1
-        filtrado[str_prov[provincia]] = porcentaje_universal(total,cumple)
+        filtrado[columnas.str_prov[provincia]] = porcentaje_universal(total,cumple)
     return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
 
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
@@ -370,7 +208,7 @@ def  porcentajePorAglomerado(aglo,totales,criterio):
         total = totales[aglo]
         cumplenCriterio = criterio[aglo]
         porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
-        print(f"Aglomerado {str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
+        print(f"Aglomerado {columnas.str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
 
 def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valor2):
     columna = fila[campo]
