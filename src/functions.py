@@ -138,9 +138,9 @@ def porcentaje_curso_universidad(archivo):
         print (f"El porcentaje de personas que han cursado la universidad en el trimestre {trimestre} del año {año} es de: {porcentaje}%")
     else:
         print (f"No se poseen datos del trimestre {trimestre} del año {año} ")
-def recorrer_archivo_desocupacion(csv_reader):
+def recorrer_archivo_desocupacion(dict):
     contador_dict = {}
-    for line in csv_reader:
+    for line in dict:
         if line["ESTADO"] == "2":
             anio = line["ANO4"]
             trimestre = line["TRIMESTRE"]
