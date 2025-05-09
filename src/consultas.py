@@ -339,35 +339,42 @@ def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
     print(f"Aglomerado con mayor porcentaje de viviendas precarias: {aglo_max} ({porcentajes[aglo_max]:.2f}%)")
     print(f"Aglomerado con menor porcentaje de viviendas precarias: {aglo_min} ({porcentajes[aglo_min]:.2f}%)") 
 
-#A partir de la información del último trimestre almacenado en el sistema se debe
-#retornar para cada aglomerado el porcentaje de jubilados que vivan en una vivienda
-#con CONDICION_DE_HABITABILIDAD insuficiente.       
-  # !!! el tema es que condicion habitabilidad esta en archivo hogar y cat_INAC(jubilados) esta en archivo individuos, consultar mañana -------
+#.get devuelve boolean, envio false para no tener error por si retorna un none.
 def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
     trimestres = set()       
     totalJubilados={}
     Insuficientes={} 
-    
-    with open(archivo, "r") as f:
-        lector = csv.DictReader(f, delimiter=";")   
+    habitabilidad={}
+    with open(archivo, 'r') as f:
+        lector = csv.DictReader(f, delimiter=';')
         for fila in lector:
-            trimestres.add(fila["TRIMESTRE"])
+            codigo = fila['CODUSU']
+            if fila['CONDICION_DE_HABITABILIDAD'] == 'Insuficiente':
+                habitabilidad[codigo] = fila['CONDICION_DE_HABITABILIDAD']
+        
+    archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv'  # Ajusta la ruta
+    with open(archivo_individuos, 'r') as f:
+        lector2 = csv.DictReader(f, delimiter=';')
+        for fila in lector2:
+            trimestres.add(fila['TRIMESTRE'])
         ultimo_trimestre = max(trimestres)
         
-        with open(archivo, "r") as f:
-            lector = csv.DictReader(f, delimiter=";")
-            for fila in lector:
-                if fila["TRIMESTRE"] == ultimo_trimestre and fila["CAT_INAC"] == "1":
-                    aglo = fila["AGLOMERADO"]
+        f.seek(0)  
+        next(lector2)  
+        for fila in lector2:
+                if fila['TRIMESTRE'] == ultimo_trimestre and fila['CAT_INAC'] == '1':
+                    aglo = fila['AGLOMERADO']
+                    codigo = fila['CODUSU']
                     if aglo not in totalJubilados:
                         totalJubilados[aglo] = 0
                         Insuficientes[aglo] = 0
-                    totalJubilados[aglo] += 1 
-                    if fila["CONDICION_DE_HABITABILIDAD"] == "Insuficiente":
-                        Insuficientes[aglo]+=1
+                    totalJubilados[aglo] += 1
+                    if habitabilidad.get(codigo, False): 
+                        Insuficientes[aglo] += 1
+             
     porcentajes = {}
     print(f"\nÚltimo trimestre almacenado en sistema: {ultimo_trimestre}")
     for aglo in totalJubilados:
         porcentaje = (Insuficientes[aglo] / totalJubilados[aglo]) * 100 if totalJubilados[aglo] > 0 else 0
         porcentajes[aglo] = porcentaje
-        print(f"\nPorcentaje de este Aglomerado: {porcentaje}")
+        print(f"Porcentaje de Aglomerado {aglo} es: {porcentaje:.2f}%")

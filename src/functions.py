@@ -404,31 +404,40 @@ def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
     trimestres = set()       
     totalJubilados={}
     Insuficientes={} 
-    
-    with open(archivo, "r") as f:
-        lector = csv.DictReader(f, delimiter=";")   
+    habitabilidad={}
+    with open(archivo, 'r') as f:
+        lector = csv.DictReader(f, delimiter=';')
         for fila in lector:
-            trimestres.add(fila["TRIMESTRE"])
+            codigo = fila['CODUSU']
+            if fila['CONDICION_DE_HABITABILIDAD'] == 'Insuficiente':
+                habitabilidad[codigo] = fila['CONDICION_DE_HABITABILIDAD']
+        
+    archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv'  # Ajusta la ruta
+    with open(archivo_individuos, 'r') as f:
+        lector2 = csv.DictReader(f, delimiter=';')
+        for fila in lector2:
+            trimestres.add(fila['TRIMESTRE'])
         ultimo_trimestre = max(trimestres)
         
-        with open(archivo, "r") as f:
-            lector = csv.DictReader(f, delimiter=";")
-            for fila in lector:
-                if fila["TRIMESTRE"] == ultimo_trimestre and fila["CAT_INAC"] == "1":
-                    aglo = fila["AGLOMERADO"]
+        f.seek(0)  
+        next(lector2)  
+        for fila in lector2:
+                if fila['TRIMESTRE'] == ultimo_trimestre and fila['CAT_INAC'] == '1':
+                    aglo = fila['AGLOMERADO']
+                    codigo = fila['CODUSU']
                     if aglo not in totalJubilados:
                         totalJubilados[aglo] = 0
                         Insuficientes[aglo] = 0
-                    totalJubilados[aglo] += 1 
-                    if fila["CONDICION_DE_HABITABILIDAD"] == "Insuficiente":
-                        Insuficientes[aglo]+=1
+                    totalJubilados[aglo] += 1
+                    if habitabilidad.get(codigo, False): 
+                        Insuficientes[aglo] += 1
+             
     porcentajes = {}
     print(f"\nÚltimo trimestre almacenado en sistema: {ultimo_trimestre}")
     for aglo in totalJubilados:
         porcentaje = (Insuficientes[aglo] / totalJubilados[aglo]) * 100 if totalJubilados[aglo] > 0 else 0
         porcentajes[aglo] = porcentaje
-        print(f"\nPorcentaje de este Aglomerado: {porcentaje}")
-
+        print(f"Porcentaje de Aglomerado {aglo} es: {porcentaje:.2f}%")
 #funciones streamlit
 
 def get_fecha_archivo_antiguo():
