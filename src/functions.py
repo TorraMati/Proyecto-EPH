@@ -457,4 +457,4 @@ def get_fecha_archivo_nuevo():
                 trimestre = aux_tri
     return (f"{trimestre}/{anio}")
 def forzar_actualizacion():
-    print("hola mundo")
+    constantes.archivo_hogares = crear_total_hogar(constantes.path_archivo_hogares)
