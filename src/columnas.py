@@ -1,9 +1,9 @@
 import csv
 import constantes
 
-#funciones generales
-
 def condicion_universitario(edad, nivel, termino):
+    """Recibe la edad, el nivel educativo y el estado de la carrera universitaria
+    y determina si el individuo es universitario"""
     if (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
         return 1 
     elif (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 2):
@@ -39,6 +39,8 @@ def escribir_archivo(archivo, encabezado, datos):
 # Funciones para agregar columnas al archivo hogares
 
 def agregar_columna_tipo_hogar(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna TIPO_HOGAR
+    a cada fila del diccionario."""
     encabezado += ["TIPO_HOGAR"]
     datos = []
     for line in dict:
@@ -53,6 +55,8 @@ def agregar_columna_tipo_hogar(dict, encabezado):
     return datos
 
 def agregar_columna_material_techumbre(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna MATERIAL_TECHUMBRE
+    a cada fila del diccionario."""
     encabezado += ["MATERIAL_TECHUMBRE"]
     datos = []
     for line in dict:
@@ -67,6 +71,8 @@ def agregar_columna_material_techumbre(dict, encabezado):
     return datos
 
 def agregar_columna_densidad_hogar(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna DENSIDAD_HOGAR
+    a cada fila del diccionario."""
     encabezado += ["DENSIDAD_HOGAR"]
     datos = []
     for line in dict:
@@ -83,6 +89,8 @@ def agregar_columna_densidad_hogar(dict, encabezado):
     return datos
 
 def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna CONDICION_DE_HABITABILIDAD
+    a cada fila del diccionario."""
     encabezado += ["CONDICION_DE_HABITABILIDAD"]
     datos = []
     for line in dict:
@@ -107,6 +115,8 @@ def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
 # Funciones para agregar columnas al archivo individuos
 
 def agregar_columna_ch04_str(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna CH04_str
+    a cada fila del diccionario."""
     encabezado += ["CH04_str"]
     datos = []
     for line in dict:
@@ -118,6 +128,8 @@ def agregar_columna_ch04_str(dict, encabezado):
     return datos
 
 def agregar_columna_nivel_ed_str(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna NIVEL_ED_str
+    a cada fila del diccionario."""
     encabezado += ["NIVEL_ED_str"]
     datos = []
     for line in dict:
@@ -142,6 +154,8 @@ def agregar_columna_nivel_ed_str(dict, encabezado):
     return datos
 
 def agregar_columna_condicion_laboral(dict, encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna CONDICION_LABORAL
+    a cada fila del diccionario."""
     encabezado += ["CONDICION_LABORAL"]
     datos = []
     for line in dict:
@@ -160,6 +174,8 @@ def agregar_columna_condicion_laboral(dict, encabezado):
     return datos
     
 def agregar_columna_universitario(dict,encabezado):
+    """Recibe un diccionario y un encabezado y agrega la columna UNIVERSITARIO
+    a cada fila del diccionario."""
     encabezado += ["UNIVERSITARIO"]
     datos = []
     for line in dict:

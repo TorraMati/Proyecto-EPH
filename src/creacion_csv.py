@@ -1,4 +1,5 @@
 import constantes
+
 def crear_total_hogar(ruta_dataset):
     """Crea el archivo con los datos de hogares de todos 
     los trimestres en el directorio datasets"""
