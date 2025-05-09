@@ -38,7 +38,7 @@ def escribir_archivo(archivo, encabezado, datos):
 
 # Funciones para agregar columnas al archivo hogares
 
-def agregar_columna_TIPO_HOGAR(dict, encabezado):
+def agregar_columna_tipo_hogar(dict, encabezado):
     encabezado += ["TIPO_HOGAR"]
     datos = []
     for line in dict:
@@ -52,7 +52,7 @@ def agregar_columna_TIPO_HOGAR(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_MATERIAL_TECHUMBRE(dict, encabezado):
+def agregar_columna_material_techumbre(dict, encabezado):
     encabezado += ["MATERIAL_TECHUMBRE"]
     datos = []
     for line in dict:
@@ -66,7 +66,7 @@ def agregar_columna_MATERIAL_TECHUMBRE(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_DENSIDAD_HOGAR(dict, encabezado):
+def agregar_columna_densidad_hogar(dict, encabezado):
     encabezado += ["DENSIDAD_HOGAR"]
     datos = []
     for line in dict:
@@ -82,7 +82,7 @@ def agregar_columna_DENSIDAD_HOGAR(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
+def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
     encabezado += ["CONDICION_DE_HABITABILIDAD"]
     datos = []
     for line in dict:
@@ -106,7 +106,7 @@ def agregar_columna_CONDICION_DE_HABITABILIDAD(dict, encabezado):
 
 # Funciones para agregar columnas al archivo individuos
 
-def agregar_columna_CH04_str(dict, encabezado):
+def agregar_columna_ch04_str(dict, encabezado):
     encabezado += ["CH04_str"]
     datos = []
     for line in dict:
@@ -117,7 +117,7 @@ def agregar_columna_CH04_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_NIVEL_ED_str(dict, encabezado):
+def agregar_columna_nivel_ed_str(dict, encabezado):
     encabezado += ["NIVEL_ED_str"]
     datos = []
     for line in dict:
@@ -141,7 +141,7 @@ def agregar_columna_NIVEL_ED_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_CONDICION_LABORAL(dict, encabezado):
+def agregar_columna_condicion_laboral(dict, encabezado):
     encabezado += ["CONDICION_LABORAL"]
     datos = []
     for line in dict:
@@ -159,7 +159,7 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
         datos.append(line)
     return datos
     
-def agregar_columna_UNIVERSITARIO(dict,encabezado):
+def agregar_columna_universitario(dict,encabezado):
     encabezado += ["UNIVERSITARIO"]
     datos = []
     for line in dict:

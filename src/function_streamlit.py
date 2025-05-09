@@ -1,12 +1,12 @@
 import constantes
-import creacion_csv as cc   
-from pathlib import Path  
-import columnas
+import creacion_csv
+from pathlib import Path
 #funciones streamlit
+path_output = (Path.cwd() / "datasets" / "archivo_output").resolve()
 def get_fecha_archivo_antiguo():
     anio = 9999
     trimestre = 9999
-    path_datasets = constantes.path_inputs
+    path_datasets = path_output
     for a in path_datasets.glob("EPH*"):
        aux_anio = int(a.name.split("_")[4])
        if aux_anio < anio:
@@ -18,8 +18,9 @@ def get_fecha_archivo_antiguo():
 def get_fecha_archivo_nuevo():
     anio = -1
     trimestre = -1
-    path_datasets = constantes.path_inputs
+    path_datasets = path_output
     for a in path_datasets.glob("EPH*"):
+        print(a)
         aux_anio = int(a.name.split("_")[4])
         if aux_anio >= anio:
             anio = aux_anio
@@ -27,18 +28,7 @@ def get_fecha_archivo_nuevo():
             if aux_tri > trimestre:
                 trimestre = aux_tri
     return (f"{trimestre}/{anio}")
-def cargar_hogar():
-    a = cc.crear_total_hogar(constantes.path_output)
-    columnas.agregar_columna(a, columnas.agregar_columna_TIPO_HOGAR)
-    columnas.agregar_columna(a, columnas.agregar_columna_MATERIAL_TECHUMBRE)
-    columnas.agregar_columna(a, columnas.agregar_columna_DENSIDAD_HOGAR) 
-    columnas.agregar_columna(a, columnas.agregar_columna_CONDICION_DE_HABITABILIDAD) 
-def cargar_individuo():
-    a = cc.crear_total_individual(constantes.path_output)
-    columnas.agregar_columna(a, columnas.agregar_columna_CH04_str)
-    columnas.agregar_columna(a, columnas.agregar_columna_NIVEL_ED_str)
-    columnas.agregar_columna(a, columnas.agregar_columna_CONDICION_LABORAL)
-    columnas.agregar_columna(a,columnas.agregar_columna_UNIVERSITARIO)
+
 def forzar_actualizacion():
-    cargar_hogar()
-    cargar_individuo()
+    creacion_csv.crear_total_hogar(constantes.path_output)
+    creacion_csv.crear_total_individual(constantes.path_output)

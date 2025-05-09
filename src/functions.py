@@ -200,7 +200,7 @@ def top5_anglo_con_hogares_con_estudio_uni(archivo):
     for i, (aglomerado, porcentaje) in enumerate(top_5, 1):
         print(f"{i}. {aglomerado}: {porcentaje}%")
 
-def  porcentajePorAglomerado(aglo,totales,criterio):  
+def  porcentaje_por_aglomerado(aglo,totales,criterio):  
         total = totales[aglo]
         cumplenCriterio = criterio[aglo]
         porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
@@ -230,7 +230,7 @@ def porcentaje_propietarios_por_aglomerado(archivo):
         procesar_columna(fila,campo,tenencia,totales,propietarios,"1","2")
     print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
     for aglo in sorted(totales.keys()):
-        porcentajePorAglomerado(aglo,totales,propietarios)
+        porcentaje_por_aglomerado(aglo,totales,propietarios)
 
 def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
     dict, encabezado = abrir_archivo_diccionario(archivo)
@@ -255,7 +255,7 @@ def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
     else:
         print("No se encontraron viviendas con más de dos ocupantes y sin baño.")              
 
-def  porcentaje_personas_nivelUniversitario_superior(archivo):
+def  porcentaje_personas_nivel_universitario_superior(archivo):
     with open(archivo, "r") as arch:
         totalPersonas = {}
         estudiantes = {}
@@ -266,9 +266,9 @@ def  porcentaje_personas_nivelUniversitario_superior(archivo):
             procesar_columna(fila,campo,nivel,totalPersonas,estudiantes,"7","8")      
     print("Porcentaje de personas que cursaron nivel universitario o superior de cada aglomerado:\n")
     for aglo in sorted(totalPersonas.keys()):
-        porcentajePorAglomerado(aglo,totalPersonas,estudiantes)                
+        porcentaje_por_aglomerado(aglo,totalPersonas,estudiantes)                
                                             
-def  ordenarRegiones_segun_PorcentajeInquilinos(archivo):
+def  ordenar_regiones_segun_porcentaje_inquilinos(archivo):
     with open(archivo, "r") as arch:
         lector = csv.DictReader(arch, delimiter=";")
         totales = {}
@@ -296,7 +296,7 @@ def obtener_niveles_estudios():
         '6': 'Superior universitario Completo'
     }       
         
-def tabla_dePersonas_mayores_x_nivel(archivo):
+def tabla_de_personas_mayores_x_nivel(archivo):
     niveles = obtener_niveles_estudios()
     conteo = {}  # mi diccionario con claves tupla: año-trim.
     aglomeradoPedido = input("Ingrese aglomerado: ")
@@ -400,7 +400,7 @@ def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
 #retornar para cada aglomerado el porcentaje de jubilados que vivan en una vivienda
 #con CONDICION_DE_HABITABILIDAD insuficiente.       
   # !!! el tema es que condicion habitabilidad esta en archivo hogar y cat_INAC(jubilados) esta en archivo individuos, consultar mañana -------
-def  porcentaje_jubilados_HabitabilidadInsuficiente_x_Aglomerado(archivo):
+def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
     trimestres = set()       
     totalJubilados={}
     Insuficientes={} 
@@ -420,7 +420,7 @@ def  porcentaje_jubilados_HabitabilidadInsuficiente_x_Aglomerado(archivo):
                         totalJubilados[aglo] = 0
                         Insuficientes[aglo] = 0
                     totalJubilados[aglo] += 1 
-                    if fila["CONDICION_DE_HABITABILIDAD"] == "INSUFICIENTE":
+                    if fila["CONDICION_DE_HABITABILIDAD"] == "Insuficiente":
                         Insuficientes[aglo]+=1
     porcentajes = {}
     print(f"\nÚltimo trimestre almacenado en sistema: {ultimo_trimestre}")
