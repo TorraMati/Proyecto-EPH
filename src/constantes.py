@@ -1,9 +1,9 @@
 from pathlib import Path
 import functions as f
 
-path_archivo_individuos = Path.cwd() / ".." / "datasets" / "usu_individual_total.csv"
+path_archivo_individuos = Path.cwd() / ".." / "datasets" / "archivo_output"/"usu_individual_total.csv"
 
-path_archivo_hogares = Path.cwd() / ".." / "datasets" / "usu_hogar_total.csv"
+path_archivo_hogares = Path.cwd() / ".." / "datasets" /  "archivo_output"/ "usu_hogar_total.csv"
 
 archivo_hogares = f.crear_total_hogar(path_archivo_hogares)
 
