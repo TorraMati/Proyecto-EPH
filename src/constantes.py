@@ -1,13 +1,18 @@
 from pathlib import Path
-import functions as f
+import creacion_csv as cc
 
-path_archivo_individuos = Path.cwd() / ".." / "datasets" / "archivo_output"/"usu_individual_total.csv"
+path_archivos_individuos = Path.cwd() / ".." / "datasets" / "archivo_inputs"
 
-path_archivo_hogares = Path.cwd() / ".." / "datasets" /  "archivo_output"/ "usu_hogar_total.csv"
+path_archivos_hogares = Path.cwd() / ".." / "datasets" /  "archivo_inputs"
 
-archivo_hogares = f.crear_total_hogar(path_archivo_hogares)
+path_inputs = Path.cwd() / ".." / "datasets" / "archivo_inputs"
 
-path_data_sets = Path.cwd() / ".." / "datasets"
+path_output= Path.cwd() / ".." / "datasets" / "archivo_output" 
+
+archivo_hogares = cc.crear_total_hogar(path_output)
+
+archivo_individuos= cc.crear_total_individual(path_output)
+
 str_prov = {
     "2": "Gran La Plata",
     "3": "Bahía Blanca - Cerri",
