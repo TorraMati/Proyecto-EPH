@@ -4,6 +4,7 @@ path_archivo_individuos = Path.cwd() / ".." / "datasets" / "usu_individual_total
 
 path_archivo_hogares = Path.cwd() / ".." / "datasets" / "usu_hogar_total.csv"
 
+path_data_sets = Path.cwd() / ".." / "datasets"
 str_prov = {
     "2": "Gran La Plata",
     "3": "Bahía Blanca - Cerri",
