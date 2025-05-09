@@ -378,3 +378,48 @@ def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
         porcentaje = (Insuficientes[aglo] / totalJubilados[aglo]) * 100 if totalJubilados[aglo] > 0 else 0
         porcentajes[aglo] = porcentaje
         print(f"Porcentaje de Aglomerado {aglo} es: {porcentaje:.2f}%")
+
+def cantidad_universitarios_en_viviendas_insuficientes(archivo):
+    """
+    Solicita un año al usuario y devuelve la cantidad de personas con estudios universitarios
+    o superiores que viven en viviendas con habitabilidad insuficiente, en el último trimestre del año.
+    """
+    año_buscado = input("Ingrese el año a consultar: ").strip()
+
+    # Cargar info de viviendas con habitabilidad insuficiente desde archivo de hogares
+    archivo_hogares = '../datasets/archivo_output/usu_hogar_total.csv'  
+    habitabilidad = {}
+    with open(archivo_hogares, 'r') as f:
+        lector = csv.DictReader(f, delimiter=';')
+        for fila in lector:
+            if fila['CONDICION_DE_HABITABILIDAD'] == 'Insuficiente':
+                habitabilidad[fila['CODUSU']] = True
+
+    # Obtener último trimestre del año buscado
+    trimestres = set()
+    with open(archivo, 'r') as f:
+        lector = csv.DictReader(f, delimiter=';')
+        for fila in lector:
+            if fila['ANO4'] == año_buscado:
+                trimestres.add(fila['TRIMESTRE'])
+
+    if not trimestres:
+        print(f"No se encontraron registros para el año {año_buscado}.")
+        return
+
+    ultimo_trimestre = max(trimestres)
+    cantidad = 0
+
+    # Contar personas que cumplan con los criterios
+    with open(archivo, 'r') as f:
+        lector = csv.DictReader(f, delimiter=';')
+        for fila in lector:
+            if (
+                fila['ANO4'] == año_buscado and
+                fila['TRIMESTRE'] == ultimo_trimestre and
+                fila['NIVEL_ED'] in ("5", "6") and
+                fila['CODUSU'] in habitabilidad
+            ):
+                cantidad += 1
+
+    print(f"\nCantidad de personas con estudios universitarios o superiores que viven en viviendas con habitabilidad insuficiente en {año_buscado} (trimestre {ultimo_trimestre}): {cantidad}")
