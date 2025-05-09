@@ -1,5 +1,7 @@
 from pathlib import Path
 import creacion_csv as cc
+import csv
+import math
 
 path_archivos_individuos = Path.cwd() / ".." / "datasets" / "archivo_inputs"
 
@@ -47,3 +49,25 @@ str_prov = {
     "91": "Rawson – Trelew",
     "93": "Viedma – Carmen de Patagones"
 }
+
+def porcentaje_universal(total,cantidad):
+    """recibe los valores total y cantidad y retorna el porcentaje 
+    que representa cantidad sobre total (truncado a 2 decimales)"""
+    try:
+        porcentaje = (cantidad / total) * 100
+        #trunca el total a 2 decimales
+        porcentaje = math.trunc(porcentaje * 100) / 100
+    except ZeroDivisionError:
+        porcentaje = None
+    return porcentaje
+
+def abrir_archivo_diccionario(archivo):
+    """Abre el archivo recibido y retorna su contenido en forma de una lista de 
+    diccionarios y su encabezado"""
+    with open(archivo,"r") as archivo_abierto:
+        csv_reader = csv.DictReader(archivo_abierto, delimiter = ';')
+        encabezado = csv_reader.fieldnames
+        dict = []
+        for line in csv_reader:
+            dict.append(line)
+    return dict, encabezado

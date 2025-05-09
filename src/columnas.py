@@ -1,11 +1,40 @@
-import functions
+import csv
+import constantes
+
+#funciones generales
+
+def condicion_universitario(edad, nivel, termino):
+    if (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 1):
+        return 1 
+    elif (edad >= 18) and (nivel >= 7 and nivel < 9) and (termino == 2):
+        return 0  
+    else:
+        return 2    
+
+def tipo_de_ocupado (CAT_OCUP):
+    """Recibe la celda CAT_OCUP y determina si el individuo es ocupado autonomo o dependiente"""
+    CAT_OCUP = int(CAT_OCUP)
+    if (CAT_OCUP <=2):
+        return "Ocupado autónomo"
+    else:
+        return "Ocupado dependiente"  
 
 def agregar_columna(archivo, funcion):
     """Recibe un archivo y una funcion y escribe al archivo 
     los datos en base a la funcion recibida"""
-    dict, encabezado = functions.abrir_archivo_diccionario(archivo)
+    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
     datos = funcion(dict, encabezado)
-    functions.escribir_archivo (archivo, encabezado, datos)
+    escribir_archivo (archivo, encabezado, datos)
+
+def escribir_archivo(archivo, encabezado, datos):
+    """Escribe al archivo recibido el encabezado y datos recibidos"""
+    with open(archivo,"w", newline = '') as archivo_abierto:
+        csv_writer = csv.DictWriter(archivo_abierto,fieldnames= encabezado ,delimiter =";")
+        csv_writer.writeheader()
+        for fila in datos:
+            if None in fila:
+              del fila[None]
+        csv_writer.writerows(datos)
 
 # Funciones para agregar columnas al archivo hogares
 
@@ -118,7 +147,7 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
     for line in dict:
         match line["ESTADO"]:
             case "1":
-                line["CONDICION_LABORAL"] = functions.tipo_de_ocupado(line["CAT_OCUP"])
+                line["CONDICION_LABORAL"] = tipo_de_ocupado(line["CAT_OCUP"])
             case "2":
                 line["CONDICION_LABORAL"] = "Desocupado"
             case "3":
@@ -134,7 +163,7 @@ def agregar_columna_UNIVERSITARIO(dict,encabezado):
     encabezado += ["UNIVERSITARIO"]
     datos = []
     for line in dict:
-        line["UNIVERSITARIO"] = functions.condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
+        line["UNIVERSITARIO"] = condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
         datos.append(line)
     return(datos)
 
