@@ -127,7 +127,7 @@ def agregar_columna_CH04_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_nivel_ed_str(dict, encabezado):
+def agregar_columna_NIVEL_ED_str(dict, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna NIVEL_ED_str
     a cada fila del diccionario."""
     encabezado += ["NIVEL_ED_str"]
