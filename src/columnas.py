@@ -153,7 +153,7 @@ def agregar_columna_NIVEL_ED_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_condicion_laboral(dict, encabezado):
+def agregar_columna_CONDICION_LABORAL(dict, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna CONDICION_LABORAL
     a cada fila del diccionario."""
     encabezado += ["CONDICION_LABORAL"]
@@ -173,7 +173,7 @@ def agregar_columna_condicion_laboral(dict, encabezado):
         datos.append(line)
     return datos
     
-def agregar_columna_universitario(dict,encabezado):
+def agregar_columna_UNIVERSITARIO(dict,encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna UNIVERSITARIO
     a cada fila del diccionario."""
     encabezado += ["UNIVERSITARIO"]
