@@ -17,4 +17,6 @@ st.write(
     f"El sistema tiene información desde {fechaInicio} a {fechaFin}"
 )
 
-st.button("Haz clic aquí", on_click=functions.forzar_actualizacion())
+if st.button("Cargar datos de hogar"):
+    functions.cargar_hogar()
+    st.write("Datos de hogar cargados correctamente.")

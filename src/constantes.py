@@ -7,10 +7,9 @@ path_archivos_individuos = Path.cwd() / ".." / "datasets" / "archivo_inputs"
 
 path_archivos_hogares = Path.cwd() / ".." / "datasets" /  "archivo_inputs"
 
-path_inputs = Path.cwd() / ".." / "datasets" / "archivo_inputs"
-
-path_output= Path.cwd() / ".." / "datasets" / "archivo_output" 
-
+BASE_DIR = Path(__file__).resolve().parent.parent
+path_inputs = BASE_DIR  / "datasets" / "archivo_inputs"
+path_output = BASE_DIR / "datasets" / "archivo_output"
 
 
 str_prov = {
