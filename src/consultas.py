@@ -339,7 +339,6 @@ def material_precario_por_aglomerado_mayor_y_menor_porcentaje(archivo):
     print(f"Aglomerado con mayor porcentaje de viviendas precarias: {aglo_max} ({porcentajes[aglo_max]:.2f}%)")
     print(f"Aglomerado con menor porcentaje de viviendas precarias: {aglo_min} ({porcentajes[aglo_min]:.2f}%)") 
 
-#.get devuelve boolean, envio false para no tener error por si retorna un none.
 def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
     trimestres = set()       
     totalJubilados={}
@@ -352,7 +351,7 @@ def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
             if fila['CONDICION_DE_HABITABILIDAD'] == 'Insuficiente':
                 habitabilidad[codigo] = fila['CONDICION_DE_HABITABILIDAD']
         
-    archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv'  # Ajusta la ruta
+    archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv' 
     with open(archivo_individuos, 'r') as f:
         lector2 = csv.DictReader(f, delimiter=';')
         for fila in lector2:
@@ -380,40 +379,26 @@ def  porcentaje_jubilados_habitabilidad_insuficiente_x_aglomerado(archivo):
         print(f"Porcentaje de Aglomerado {aglo} es: {porcentaje:.2f}%")
 
 def cantidad_universitarios_en_viviendas_insuficientes(archivo):
-    """
-    Solicita un año al usuario y devuelve la cantidad de personas con estudios universitarios
-    o superiores que viven en viviendas con habitabilidad insuficiente, en el último trimestre del año.
-    """
     año_buscado = input("Ingrese el año a consultar: ").strip()
-
-    # Cargar info de viviendas con habitabilidad insuficiente desde archivo de hogares
-    archivo_hogares = '../datasets/archivo_output/usu_hogar_total.csv'  
     habitabilidad = {}
-    with open(archivo_hogares, 'r') as f:
+    with open(archivo, 'r') as f:
         lector = csv.DictReader(f, delimiter=';')
         for fila in lector:
             if fila['CONDICION_DE_HABITABILIDAD'] == 'Insuficiente':
                 habitabilidad[fila['CODUSU']] = True
 
-    # Obtener último trimestre del año buscado
     trimestres = set()
-    with open(archivo, 'r') as f:
-        lector = csv.DictReader(f, delimiter=';')
-        for fila in lector:
+    archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv'
+    with open(archivo_individuos, 'r') as f:
+        lector2 = csv.DictReader(f, delimiter=';')
+        for fila in lector2:
             if fila['ANO4'] == año_buscado:
                 trimestres.add(fila['TRIMESTRE'])
-
-    if not trimestres:
-        print(f"No se encontraron registros para el año {año_buscado}.")
-        return
-
-    ultimo_trimestre = max(trimestres)
-    cantidad = 0
-
-    # Contar personas que cumplan con los criterios
-    with open(archivo, 'r') as f:
-        lector = csv.DictReader(f, delimiter=';')
-        for fila in lector:
+        ultimo_trimestre = max(trimestres)
+        cantidad = 0
+        f.seek(0)  
+        next(lector2)  
+        for fila in lector2:
             if (
                 fila['ANO4'] == año_buscado and
                 fila['TRIMESTRE'] == ultimo_trimestre and
@@ -422,4 +407,4 @@ def cantidad_universitarios_en_viviendas_insuficientes(archivo):
             ):
                 cantidad += 1
 
-    print(f"\nCantidad de personas con estudios universitarios o superiores que viven en viviendas con habitabilidad insuficiente en {año_buscado} (trimestre {ultimo_trimestre}): {cantidad}")
+    print(f"\nCantidad de personas con estudios universitarios o superiores que viven en viviendas con habitabilidad insuficiente en año: {año_buscado} (trimestre {ultimo_trimestre}) fueron: {cantidad}")
