@@ -388,23 +388,27 @@ def cantidad_universitarios_en_viviendas_insuficientes(archivo):
                 habitabilidad[fila['CODUSU']] = True
 
     trimestres = set()
+    ok=False
     archivo_individuos = '../datasets/archivo_output/usu_individual_total.csv'
     with open(archivo_individuos, 'r') as f:
         lector2 = csv.DictReader(f, delimiter=';')
         for fila in lector2:
             if fila['ANO4'] == año_buscado:
+                ok=True
                 trimestres.add(fila['TRIMESTRE'])
-        ultimo_trimestre = max(trimestres)
-        cantidad = 0
-        f.seek(0)  
-        next(lector2)  
-        for fila in lector2:
-            if (
-                fila['ANO4'] == año_buscado and
-                fila['TRIMESTRE'] == ultimo_trimestre and
-                fila['NIVEL_ED'] in ("5", "6") and
-                fila['CODUSU'] in habitabilidad
-            ):
-                cantidad += 1
-
-    print(f"\nCantidad de personas con estudios universitarios o superiores que viven en viviendas con habitabilidad insuficiente en año: {año_buscado} (trimestre {ultimo_trimestre}) fueron: {cantidad}")
+        if(ok):
+            ultimo_trimestre = max(trimestres)
+            cantidad = 0
+            f.seek(0)  
+            next(lector2)  
+            for fila in lector2:
+                if (
+                    fila['ANO4'] == año_buscado and
+                    fila['TRIMESTRE'] == ultimo_trimestre and
+                    fila['NIVEL_ED'] in ("5", "6") and
+                    fila['CODUSU'] in habitabilidad
+                ):
+                    cantidad += 1
+            print(f"\nCantidad de personas con estudios universitarios o superiores que viven en viviendas con habitabilidad insuficiente en año: {año_buscado} (trimestre {ultimo_trimestre}) fueron: {cantidad}")
+        else:
+            print("No se encontraron datos para el año solicitado")
