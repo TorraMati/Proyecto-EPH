@@ -114,7 +114,7 @@ def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
 
 # Funciones para agregar columnas al archivo individuos
 
-def agregar_columna_ch04_str(dict, encabezado):
+def agregar_columna_CH04_str(dict, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna CH04_str
     a cada fila del diccionario."""
     encabezado += ["CH04_str"]
