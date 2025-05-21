@@ -1,38 +1,87 @@
-Nicolas Lizarraga
-Matias Torrallardona
-MANUEL MALLO CARIELLO 
-Bautista Bergelin Lucero
---
+# Proyecto Python – Guía de Instalación y Uso
 
-Instalacion de python:
--Ingresá a https://www.python.org/downloads/
--Descargá la versión más reciente de Python 3.
--Durante la instalación, asegurate de tildar la opción "Add Python to PATH" antes de hacer clic en "Install Now".
--Verificá la instalación abriendo una terminal (o símbolo del sistema) y ejecutando: python --version
+**Integrantes del equipo:**
 
-Instrucciones para Ejecutar un Jupyter Notebook (.ipynb)
+- Nicolás Lizarraga  
+- Matías Torrallardona  
+- Manuel Mallo Cariello  
+- Bautista Bergelin Lucero  
 
-Para ejecutar un archivo .ipynb, necesitas tener instalado Jupyter Notebook o JupyterLab en tu entorno. Lo podes descargar de esta forma:
-    pip install notebook
+---
 
-Jupyter Notebook: En tu terminal posicionate en el directorio que contiene tu archivo .ipynb (puedes usar el comando cd para cambiar de directorio) y luego ejecuta:
+##  Instalación de Python
 
-    jupyter notebook
+1. Ingresá a: https://www.python.org/downloads/  
+2. Descargá la versión más reciente de **Python 3**.  
+3. Durante la instalación, asegurate de **tildar la opción "Add Python to PATH"** antes de hacer clic en **"Install Now"**.  
+4. Para verificar la instalación, abrí una terminal (o símbolo del sistema) y ejecutá:
 
-Entorno Virtual: Si estás trabajando en un proyecto con dependencias específicas, asegúrate de haber activado el entorno virtual correcto antes de ejecutar Jupyter.
-Dependencias: Si el notebook utiliza bibliotecas que no están instaladas en tu entorno, recibirás errores al ejecutar las celdas correspondientes. Deberás instalar las dependencias necesarias usando pip install -r requirements.txt
+   python --version
 
---------------------------------------------------------
+---
 
-Instrucciones para Ejecutar una Aplicación de Streamlit:
+##  Cómo ejecutar un Jupyter Notebook (.ipynb)
 
-Si no contas con streamlit descargado, en tu terminal escribe:
-    pip install streamlit
+Para ejecutar archivos `.ipynb` necesitás tener instalado **Jupyter Notebook** o **JupyterLab** en tu entorno.
 
-Navega hasta el directorio de la aplicación Streamlit con: cd streamlit
+### Instalación de Jupyter
 
- Luego ejecuta en terminal: streamlit run inicio.py
+En tu terminal, escribí:
 
-Dependencias: Asegúrate de que todas las bibliotecas que utiliza tu aplicación Streamlit estén instaladas en tu entorno Python. Si preferiste descargar las dependencias desde pip install -r requirements.txt, esto ya esta cubierto. 
+   pip install notebook
 
-Este proyecto está licenciado bajo los términos de la Licencia Apache 2.0. Podés ver el texto completo de la licencia en el archivo LICENSE incluido en este repositorio, o en https://www.apache.org/licenses/LICENSE-2.0.
+### Ejecución de un notebook
+
+1. Posicionate en el directorio donde se encuentra el archivo `.ipynb`. Podés usar el comando `cd` para cambiar de carpeta:
+
+   cd ruta/del/directorio
+
+2. Luego ejecutá:
+
+   jupyter notebook
+
+Esto abrirá una interfaz web desde la cual podés abrir y ejecutar el notebook.
+
+### Entorno Virtual (opcional)
+
+Si estás trabajando con un entorno virtual, **asegurate de activarlo** antes de ejecutar Jupyter.
+
+### Dependencias
+
+Si el notebook requiere bibliotecas adicionales, y no están instaladas, recibirás errores al ejecutar ciertas celdas. Podés instalar todas las dependencias necesarias ejecutando:
+
+   pip install -r requirements.txt
+
+---
+
+##  Cómo ejecutar una aplicación de Streamlit
+
+### Instalación de Streamlit
+
+Si no tenés Streamlit instalado, abrí una terminal y ejecutá:
+
+   pip install streamlit
+
+### Ejecución de la aplicación
+
+1. Navegá hasta el directorio donde está tu archivo principal de la aplicación (por ejemplo, `inicio.py`):
+
+   cd streamlit
+
+2. Ejecutá la aplicación con:
+
+   streamlit run inicio.py
+
+### Dependencias
+
+Verificá que estén instaladas todas las bibliotecas necesarias. Si usás un archivo `requirements.txt`, podés instalar todo con:
+
+   pip install -r requirements.txt
+
+---
+
+##  Licencia
+
+Este proyecto está licenciado bajo los términos de la **Licencia Apache 2.0**.  
+Podés consultar el texto completo en el archivo `LICENSE` incluido en este repositorio, o directamente en:  
+https://www.apache.org/licenses/LICENSE-2.0
