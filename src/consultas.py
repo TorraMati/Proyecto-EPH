@@ -229,9 +229,22 @@ def obtener_niveles_estudios():
         '2': 'Primario completo',
         '3': 'Secundario Incompleto',
         '4': 'Secundario Completo',
-        '5': 'Superior universitario incompleto',
+        '5': 'Superior Universitario incompleto',
         '6': 'Superior universitario Completo'
     }       
+        
+def  imprimir_tabla_personas_mayores(conteo, niveles):
+    print("Tabla de personas mayores según nivel de estudios:\n")
+    headers = ["Año", "Trimestre"] + list(niveles.values())
+    widths = [6, 10] + [33] * len(niveles)
+    print("┌" + "┬".join("─" * (w + 2) for w in widths) + "┐")
+    print("│ " + " │ ".join(f"{h:<{w}}" for h, w in zip(headers, widths)) + " │")
+    print("├" + "┼".join("─" * (w + 2) for w in widths) + "┤")
+    for clave, niveles_contados in conteo.items():
+        anio, trimestre = clave
+        fila = [anio, trimestre] + [niveles_contados.get(n, "") for n in niveles.values()]
+        print("│ " + " │ ".join(f"{str(d):<{w}}" for d, w in zip(fila, widths)) + " │")
+    print("└" + "┴".join("─" * (w + 2) for w in widths) + "┘")            
         
 def tabla_de_personas_mayores_x_nivel(archivo):
     """Informa la cantidad de personas mayores de 18 años por nivel de estudios
@@ -239,12 +252,10 @@ def tabla_de_personas_mayores_x_nivel(archivo):
     niveles = obtener_niveles_estudios()
     conteo = {}  # mi diccionario con claves tupla: año-trim.
     aglomeradoPedido = input("Ingrese aglomerado: ")
-    ok=False
     with open(archivo, "r") as arch:
         lector = csv.DictReader(arch, delimiter=";")
         for fila in lector:
             if fila['AGLOMERADO'] == aglomeradoPedido:
-                ok=True
                 edad = int(fila['CH06'])
                 if edad >= 18:
                     nivel = fila['NIVEL_ED']
@@ -257,15 +268,10 @@ def tabla_de_personas_mayores_x_nivel(archivo):
                             conteo[clave] = {nombre: 0 for nombre in niveles.values()}               
                         aux_nivel = niveles[nivel]
                         conteo[clave][aux_nivel] += 1
-    if(ok): 
-        print("Tabla de personas mayores según nivel de estudios:")
-        for clave, niveles_contados in conteo.items():
-            anio, trimestre = clave
-            print(f"Año: {anio}, Trimestre: {trimestre}")
-            for nivel, cantidad in niveles_contados.items():
-                print(f"{nivel}: {cantidad}")
-            print() 
-    else: print("No se encontra registrado el Aglomerado Pedido") 
+    if(conteo):
+        imprimir_tabla_personas_mayores(conteo, niveles)
+    else:
+        print("No se encuentra registrado el Aglomerado solicitado")
 
 def tabla_personas_mayores_con_secundario_incompleto_dos_aglomerados(archivo):
     """Informa el porcentaje de personas mayores con secundario incompleto
