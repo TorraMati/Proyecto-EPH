@@ -64,13 +64,13 @@ Si no tenés Streamlit instalado, abrí una terminal y ejecutá:
 
 ### Ejecución de la aplicación
 
-1. Navegá hasta el directorio donde está tu archivo principal de la aplicación (por ejemplo, `inicio.py`):
+1. Navegá hasta el directorio donde está tu archivo principal de la aplicación:
 
    cd streamlit
 
 2. Ejecutá la aplicación con:
 
-   streamlit run inicio.py
+   streamlit run main.py
 
 ### Dependencias
 
