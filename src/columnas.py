@@ -70,7 +70,7 @@ def agregar_columna_material_techumbre(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_densidad_hogar(dict, encabezado):
+def agregsar_columna_densidad_hogar(dict, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna DENSIDAD_HOGAR
     a cada fila del diccionario."""
     encabezado += ["DENSIDAD_HOGAR"]

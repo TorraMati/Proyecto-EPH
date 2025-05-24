@@ -111,8 +111,8 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
             if ranking_dict[provincia][codigo] >= 2:
                 cumple+=1
             total += 1
-        filtrado[constantes.str_prov[provincia]] = constantes.porcentaje_universal(total,cumple)
-    return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
+        filtrado[constantes.STR_PROVINCIA[provincia]] = constantes.porcentaje_universal(total,cumple)
+    return dict(sorted(filtrado.items(),key = lambda x: x[1],reversSe= True))
 
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
     """Informa el ranking de los 5 aglomerados con mayor porcentaje de hogares
