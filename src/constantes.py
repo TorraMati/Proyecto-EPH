@@ -3,16 +3,12 @@ import creacion_csv as cc
 import csv
 import math
 
-path_archivos_individuos = Path.cwd() / ".." / "datasets" / "archivo_inputs"
-
-path_archivos_hogares = Path.cwd() / ".." / "datasets" /  "archivo_inputs"
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-path_inputs = BASE_DIR  / "datasets" / "archivo_inputs"
-path_output = BASE_DIR / "datasets" / "archivo_output"
+PATH_INPUTS = BASE_DIR  / "datasets" / "archivo_inputs"
+PATH_OUTPUT= BASE_DIR / "datasets" / "archivo_output"
 
 
-str_prov = {
+STR_PROVINCIA = {
     "2": "Gran La Plata",
     "3": "Bahía Blanca - Cerri",
     "4": "Gran Rosario",
