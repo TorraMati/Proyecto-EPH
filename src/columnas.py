@@ -22,8 +22,8 @@ def tipo_de_ocupado (CAT_OCUP):
 def agregar_columna(archivo, funcion):
     """Recibe un archivo y una funcion y escribe al archivo 
     los datos en base a la funcion recibida"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
-    datos = funcion(dict, encabezado)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    datos = funcion(list_diccionarios, encabezado)
     escribir_archivo (archivo, encabezado, datos)
 
 def escribir_archivo(archivo, encabezado, datos):
@@ -38,12 +38,12 @@ def escribir_archivo(archivo, encabezado, datos):
 
 # Funciones para agregar columnas al archivo hogares
 
-def agregar_columna_tipo_hogar(dict, encabezado):
+def agregar_columna_tipo_hogar(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna TIPO_HOGAR
     a cada fila del diccionario."""
     encabezado += ["TIPO_HOGAR"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         cantidad_de_habitantes = int(line["IX_TOT"])
         if (cantidad_de_habitantes == 1):
             line["TIPO_HOGAR"] = "Unipersonal"
@@ -54,12 +54,12 @@ def agregar_columna_tipo_hogar(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_material_techumbre(dict, encabezado):
+def agregar_columna_material_techumbre(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna MATERIAL_TECHUMBRE
     a cada fila del diccionario."""
     encabezado += ["MATERIAL_TECHUMBRE"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         cantidad_de_habitantes = int(line["V4"])
         if (cantidad_de_habitantes <= 4):
             line["MATERIAL_TECHUMBRE"] = "Material durable"
@@ -70,12 +70,12 @@ def agregar_columna_material_techumbre(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregsar_columna_densidad_hogar(dict, encabezado):
+def agregar_columna_densidad_hogar(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna DENSIDAD_HOGAR
     a cada fila del diccionario."""
     encabezado += ["DENSIDAD_HOGAR"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         habitantes_por_habitaciones = -1 if not int(line["II1"]) else int(line["IX_TOT"]) / int(line["II1"])
         if (habitantes_por_habitaciones == -1):
             line["DENSIDAD_HOGAR"] = "No aplicable"
@@ -88,12 +88,12 @@ def agregsar_columna_densidad_hogar(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
+def agregar_columna_condicion_de_habitabilidad(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna CONDICION_DE_HABITABILIDAD
     a cada fila del diccionario."""
     encabezado += ["CONDICION_DE_HABITABILIDAD"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         tiene_agua = int(line["IV6"]) == 1
         tiene_banio = int(line["IV8"]) == 1
         banio_fuera_del_terreno = int(line["IV9"]) == 3
@@ -114,12 +114,12 @@ def agregar_columna_condicion_de_habitabilidad(dict, encabezado):
 
 # Funciones para agregar columnas al archivo individuos
 
-def agregar_columna_CH04_str(dict, encabezado):
-    """Recibe un diccionario y un encabezado y agrega la columna CH04_str
+def agregar_columna_CH04_str(list_diccionarios, encabezado):
+    """Recibe la lista de diccionarios y un encabezado y agrega la columna CH04_str
     a cada fila del diccionario."""
     encabezado += ["CH04_str"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         if (line["CH04"] == "1"):
             line["CH04_str"] = "hombre"
         else:
@@ -127,12 +127,12 @@ def agregar_columna_CH04_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_NIVEL_ED_str(dict, encabezado):
+def agregar_columna_NIVEL_ED_str(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna NIVEL_ED_str
     a cada fila del diccionario."""
     encabezado += ["NIVEL_ED_str"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         match line["NIVEL_ED"]:
             case "1":
                 line["NIVEL_ED_str"] = "Primario incompleto"
@@ -153,12 +153,12 @@ def agregar_columna_NIVEL_ED_str(dict, encabezado):
         datos.append(line)
     return datos
 
-def agregar_columna_CONDICION_LABORAL(dict, encabezado):
+def agregar_columna_CONDICION_LABORAL(list_diccionarios, encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna CONDICION_LABORAL
     a cada fila del diccionario."""
     encabezado += ["CONDICION_LABORAL"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         match line["ESTADO"]:
             case "1":
                 line["CONDICION_LABORAL"] = tipo_de_ocupado(line["CAT_OCUP"])
@@ -173,12 +173,12 @@ def agregar_columna_CONDICION_LABORAL(dict, encabezado):
         datos.append(line)
     return datos
     
-def agregar_columna_UNIVERSITARIO(dict,encabezado):
+def agregar_columna_UNIVERSITARIO(list_diccionarios,encabezado):
     """Recibe un diccionario y un encabezado y agrega la columna UNIVERSITARIO
     a cada fila del diccionario."""
     encabezado += ["UNIVERSITARIO"]
     datos = []
-    for line in dict:
+    for line in list_diccionarios:
         line["UNIVERSITARIO"] = condicion_universitario(int(line["CH06"]),int(line["CH12"]), int(line["CH13"]))
         datos.append(line)
     return(datos)

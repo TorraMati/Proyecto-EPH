@@ -5,9 +5,9 @@ import constantes
 
 def total_trimestre(archivo, año, trimestre):
     """retorna el total de la poblacion encuestada en el año y trimestre recibidos"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
     total = 0
-    for line in dict:
+    for line in list_diccionarios:
         if (line["ANO4"] == año and line["TRIMESTRE"] == trimestre):
             total += int(line["PONDERA"])
     return total
@@ -24,8 +24,8 @@ def porcentaje_personas_alfabetas(archivo):
     """Informa el porcentaje de personas alfabetas 
     (que saben leer y escribir) mayores de 2 años en cada año"""
     cantidad_por_año = {}
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
-    for line in dict:
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    for line in list_diccionarios:
         if not (line["ANO4"] in cantidad_por_año):
             cantidad_por_año[line["ANO4"]] = 0
         if (line["CH09"] == "1") and (line["TRIMESTRE"] == "4"):
@@ -38,8 +38,8 @@ def porcentaje_curso_universidad(archivo):
     en el trimestre y año ingresados por el usuario"""
     año, trimestre = input("Ingrese un año\n"), input("Ingrese un trimestre(1-4)\n")
     cantidad = 0
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
-    for line in dict:
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    for line in list_diccionarios:
         if (line["ANO4"] == año) and (line["TRIMESTRE"] == trimestre) and (line["NIVEL_ED_str"] == "Superior o universitario"):
             cantidad += int(line["PONDERA"])
     porcentaje = porcentaje_del_trimestre(archivo, cantidad, año, trimestre)
@@ -48,11 +48,11 @@ def porcentaje_curso_universidad(archivo):
     else:
         print (f"No se poseen datos del trimestre {trimestre} del año {año} ")
 
-def recorrer_archivo_desocupacion(dict):
+def recorrer_archivo_desocupacion(list_diccionarios):
     """Recorre el archivo de desocupación y cuenta la cantidad de personas
     desocupadas por año y trimestre"""
     contador_dict = {}
-    for line in dict:
+    for line in list_diccionarios:
         if line["ESTADO"] == "2":
             anio = line["ANO4"]
             trimestre = line["TRIMESTRE"]
@@ -63,7 +63,7 @@ def recorrer_archivo_desocupacion(dict):
             contador_dict[anio][trimestre] += 1
     return contador_dict
 
-def el_menor_desocupacion(contador:dict):
+def el_menor_desocupacion(contador):
     """Recibe un diccionario con la cantidad de desocupados por año y trimestre
     y retorna el año y trimestre con menor cantidad de desocupados"""
     cant_min = 9999999
@@ -78,12 +78,12 @@ def el_menor_desocupacion(contador:dict):
 
 def menos_desocupacion(archivo):
     """Informa el año y trimestre con menor cantidad de desocupados"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
-    contador_dict = recorrer_archivo_desocupacion(dict)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    contador_dict = recorrer_archivo_desocupacion(list_diccionarios)
     anio_c,tri_c = el_menor_desocupacion(contador_dict)
     print(f"el año con menor pobreza es {anio_c} en el trimestre {tri_c}")
         
-def recorrer_archivo_codigo(archivo_diccionario:dict):
+def recorrer_archivo_codigo(archivo_diccionario):
     """Recorre el archivo de desocupación y cuenta la cantidad de personas
     desocupadas por año y trimestre"""
     ranking ={}
@@ -98,7 +98,7 @@ def recorrer_archivo_codigo(archivo_diccionario:dict):
             ranking[anglomerado][codigo] +=1 
     return ranking
 
-def filtrar_diccionario_con_estudio(ranking_dict:dict):
+def filtrar_diccionario_con_estudio(ranking_dict):
     """Recibe un diccionario con los códigos de los hogares y la cantidad de
     personas con estudios universitarios y retorna un diccionario con el
     porcentaje de hogares con dos o más ocupantes con estudios universitarios
@@ -112,13 +112,13 @@ def filtrar_diccionario_con_estudio(ranking_dict:dict):
                 cumple+=1
             total += 1
         filtrado[constantes.STR_PROVINCIA[provincia]] = constantes.porcentaje_universal(total,cumple)
-    return dict(sorted(filtrado.items(),key = lambda x: x[1],reversSe= True))
+    return dict(sorted(filtrado.items(),key = lambda x: x[1],reverse= True))
 
 def top5_anglo_con_hogares_con_estudio_uni(archivo):
     """Informa el ranking de los 5 aglomerados con mayor porcentaje de hogares
     con dos o más ocupantes con estudios universitarios o superiores finalizados"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
-    ranking_dict = recorrer_archivo_codigo(dict)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    ranking_dict = recorrer_archivo_codigo(list_diccionarios)
     filtrado = filtrar_diccionario_con_estudio(ranking_dict)
     print("Ranking de los 5 aglomerados con mayor porcentaje de hogares con dos o más\n" 
     "ocupantes con estudios universitarios o superiores finalizados")
@@ -132,7 +132,7 @@ def  porcentaje_por_aglomerado(aglo,totales,criterio):
     total = totales[aglo]
     cumplenCriterio = criterio[aglo]
     porcentaje = (cumplenCriterio / total) * 100 if total > 0 else 0
-    print(f"Aglomerado {constantes.str_prov[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
+    print(f"Aglomerado {constantes.STR_PROVINCIA[aglo]}: {porcentaje:.2f}% ({cumplenCriterio}/{total})") 
 
 def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valor2):
     """Recibe una fila, un campo, un criterio y dos diccionarios, totales y cumplenCriterio,
@@ -154,11 +154,11 @@ def procesar_columna(fila, campo, criterio, totales, cumplenCriterio,valor1,valo
 def porcentaje_propietarios_por_aglomerado(archivo):
     """Informa el porcentaje de viviendas ocupadas por sus propietarios
     por aglomerado"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
     totales = {}
     propietarios = {}
     campo="AGLOMERADO"
-    for fila in dict:
+    for fila in list_diccionarios:
         tenencia = fila["II7"]
         procesar_columna(fila,campo,tenencia,totales,propietarios,"1","2")
     print("Porcentaje de viviendas ocupadas por sus propietarios por aglomerado:\n")
@@ -167,10 +167,10 @@ def porcentaje_propietarios_por_aglomerado(archivo):
 
 def aglomerado_con_mas_viviendas_sin_baño_y_mas_de_dos_ocupantes(archivo):
     """Informa el aglomerado con más viviendas con más de dos ocupantes y sin baño"""
-    dict, encabezado = constantes.abrir_archivo_diccionario(archivo)
+    list_diccionarios, encabezado = constantes.abrir_archivo_diccionario(archivo)
     contador = {}
 
-    for fila in dict:
+    for fila in list_diccionarios:
         aglo = fila["AGLOMERADO"]
         ocupantes = int(fila["IX_TOT"])
         tiene_baño = int(fila["IV8"]) == 1

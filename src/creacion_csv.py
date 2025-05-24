@@ -16,7 +16,7 @@ def crear_total(ruta_dataset,nombre_total, nombre_archivos):
     usu_total = ruta_dataset / nombre_total
     print_titulo = False
     with usu_total.open("w", newline ='') as total: 
-        for tri in constantes.path_inputs.iterdir():
+        for tri in constantes.PATH_INPUTS.iterdir():
             for archivo in tri.glob(nombre_archivos):
                 with archivo.open("r") as a:
                     encabezado = a.readline()

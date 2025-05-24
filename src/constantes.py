@@ -60,7 +60,7 @@ def abrir_archivo_diccionario(archivo):
     with open(archivo,"r") as archivo_abierto:
         csv_reader = csv.DictReader(archivo_abierto, delimiter = ';')
         encabezado = csv_reader.fieldnames
-        dict = []
+        list_diccionarios = []
         for line in csv_reader:
-            dict.append(line)
-    return dict, encabezado
+            list_diccionarios.append(line)
+    return list_diccionarios, encabezado
