@@ -2,6 +2,7 @@ import constantes
 import creacion_csv as cc   
 from pathlib import Path  
 import columnas
+import streamlit as st
 #funciones streamlit
 def get_fecha_archivo_antiguo():
     """
@@ -31,6 +32,27 @@ def cargar_individuo():
     columnas.agregar_columna(a, columnas.agregar_columna_NIVEL_ED_str)
     columnas.agregar_columna(a, columnas.agregar_columna_CONDICION_LABORAL)
     columnas.agregar_columna(a,columnas.agregar_columna_UNIVERSITARIO)
+def control_de_archivos():
+    hay_faltante = False
+    for carpeta in constantes.PATH_INPUTS.glob('EPH*'):
+        hay_hogar = False
+        hay_individual = False
+        for archivo in carpeta.glob("*"):
+            if "hogar" in archivo.name.split('_'):
+                hay_hogar = True
+            elif ("individual" in archivo.name.split('_')):
+                hay_individual = True
+        if not(hay_hogar):
+            st.write(f"falta el archivo HOGAR del trimestre {archivo.name.split('_')[2][1]} del "
+                     f"año {archivo.name.split('_')[2][2:3]}")
+        if not(hay_individual):
+            st.write(f"falta el archivo INDIVUDUAL del trimestre {archivo.name.split('_')[2][1]} del "
+                     f"año {archivo.name.split('_')[2][2:4]}")
+        if not (hay_hogar and hay_individual) and not hay_faltante:
+            hay_faltante = True
+    return hay_faltante
 def forzar_actualizacion():
-    cargar_hogar()
-    cargar_individuo()
+    if (not control_de_archivos()):
+        st.write("el chequeo resulto exitoso")
+        cargar_hogar()
+        cargar_individuo()
