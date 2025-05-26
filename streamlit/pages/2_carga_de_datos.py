@@ -18,5 +18,5 @@ st.write(
 )
 
 if st.button("Cargar datos de hogar"):
-    functions.cargar_hogar()
+    functions.forzar_actualizacion()
     st.write("Datos de hogar cargados correctamente.")
