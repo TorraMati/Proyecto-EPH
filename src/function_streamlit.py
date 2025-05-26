@@ -7,33 +7,17 @@ def get_fecha_archivo_antiguo():
     """
     Retorna la fecha (trimestre/año) del archivo EPH más antiguo en el directorio de salida.
     """
-    anio = 9999
-    trimestre = 9999
     path_datasets = constantes.PATH_INPUTS
-    for a in path_datasets.glob("EPH*"):
-       aux_anio = int(a.name.split("_")[4])
-       if aux_anio < anio:
-            anio = aux_anio
-            aux_tri =int(a.name.split("_")[2][0])
-            if aux_tri < trimestre:
-                trimestre = aux_tri
-    return (f"{trimestre}/{anio}")
+    minimo = min(path_datasets.glob("EPH*"),key = lambda x: (int(x.name.split("_")[4]),int(x.name.split("_")[2][0])))
+    return (f"{minimo.name.split("_")[2][0]} / {minimo.name.split("_")[4]}")
 
 def get_fecha_archivo_nuevo():
     """
     Retorna la fecha (trimestre/año) del archivo EPH más reciente en el directorio de salida.
     """
-    anio = -1
-    trimestre = -1
     path_datasets = constantes.PATH_INPUTS
-    for a in path_datasets.glob("EPH*"):
-        aux_anio = int(a.name.split("_")[4])
-        if aux_anio >= anio:
-            anio = aux_anio
-            aux_tri =int(a.name.split("_")[2][0])
-            if aux_tri > trimestre:
-                trimestre = aux_tri
-    return (f"{trimestre}/{anio}")
+    maximo = max(path_datasets.glob("EPH*"),key = lambda x: (int(x.name.split("_")[4]),int(x.name.split("_")[2][0])))
+    return (f"{maximo.name.split("_")[2][0]} / {maximo.name.split("_")[4]}")
 
 def cargar_hogar():
     a = cc.crear_total_hogar(constantes.PATH_OUTPUT)
