@@ -64,3 +64,7 @@ def abrir_archivo_diccionario(archivo):
         for line in csv_reader:
             list_diccionarios.append(line)
     return list_diccionarios, encabezado
+
+def archivo_existe():
+    """Busca un archivo en el directorio datasets/archivosinputs y 
+    devuelve un booleano si es verdadero o falso"""
