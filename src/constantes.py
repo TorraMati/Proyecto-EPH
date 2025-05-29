@@ -65,6 +65,9 @@ def abrir_archivo_diccionario(archivo):
             list_diccionarios.append(line)
     return list_diccionarios, encabezado
 
-def archivo_existe():
-    """Busca un archivo en el directorio datasets/archivosinputs y 
-    devuelve un booleano si es verdadero o falso"""
+def trimestre_y_año_existente(año:str, trimestre:str):
+    """Busca que el trimestre y el año este cargado 
+    en el sistema y devuele true o false si se encuentra """
+    esta_el_archivo = False
+    for carpeta in PATH_INPUTS.glob("EPH*"):
+        
