@@ -70,4 +70,7 @@ def trimestre_y_año_existente(año:str, trimestre:str):
     en el sistema y devuele true o false si se encuentra """
     esta_el_archivo = False
     for carpeta in PATH_INPUTS.glob("EPH*"):
-        
+        if año in carpeta.name.split("_")[4] and (trimestre in carpeta.name.split("_")[2][0]):
+            esta_el_archivo = True 
+            break
+    return esta_el_archivo
