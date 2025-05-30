@@ -16,4 +16,5 @@ st.write("DISTRIBUCION DE LA POBLACION POR GRUPOS DE EDAD Y SEXO ")
 trimestre = st.text_input(" ingrese el trimeste")
 anio = st.text_input("ingrese el año")
 
-
+if not(trimestre == None and anio == None): 
+    functions.distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio,trimestre)    
