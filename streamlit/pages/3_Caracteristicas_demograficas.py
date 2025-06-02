@@ -18,5 +18,5 @@ trimestre = st.selectbox("Ingrese el trimestre", [1, 2, 3, 4])
 anio = st.selectbox("Seleccione un año", InfoAnios)
 
 
-#if(anio and trimestre):
- #   function.distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio,trimestre)    
+if st.button("Mostrar distribución"):
+    function.distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio, trimestre)
