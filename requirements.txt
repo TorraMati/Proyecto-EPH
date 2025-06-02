@@ -1,2 +1,4 @@
-notebook==7.3.3
-streamlit==1.45.0
+streamlit==1.34.0
+notebook==7.1.2
+pandas==2.2.2
+matplotlib==3.8.4
