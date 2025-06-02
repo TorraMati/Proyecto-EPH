@@ -45,4 +45,38 @@ def distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio, trimestre):
     plt.xticks(rotation=45)
     st.pyplot(fig)
     
-        
+def edad_promedio_por_aglomerado_ultimo_trimestre():
+    """
+    Muestra un gráfico con la edad promedio por aglomerado,
+    usando el último año y trimestre disponibles.
+    """
+    df = pd.read_csv(constantes.CSV_INDIVIDUO, sep=';', encoding='latin1')
+    
+    # Nos aseguramos de que los valores sean enteros
+    df['ANO4'] = df['ANO4'].astype(int)
+    df['TRIMESTRE'] = df['TRIMESTRE'].astype(int)
+    df['CH06'] = pd.to_numeric(df['CH06'], errors='coerce')
+
+    # Eliminamos filas con edad NaN
+    df = df.dropna(subset=['CH06'])
+
+    # Obtenemos ultimo año y trimestre
+    max_anio = df['ANO4'].max()
+    max_tri = df[df['ANO4'] == max_anio]['TRIMESTRE'].max()
+
+    # Filtro el DataFrame
+    df_filtrado = df[(df['ANO4'] == max_anio) & (df['TRIMESTRE'] == max_tri)]
+
+    # Agrupamos por aglomerado
+    resultado = df_filtrado.groupby('AGLOMERADO')['CH06'].mean().reset_index()
+    resultado.columns = ['Aglomerado', 'Edad Promedio']
+    resultado['Edad Promedio'] = resultado['Edad Promedio'].round(2)
+
+    # Grafico
+    fig, ax = plt.subplots(figsize=(8, 6))
+    resultado.sort_values('Edad Promedio', inplace=True)
+    ax.barh(resultado['Aglomerado'], resultado['Edad Promedio'], color='skyblue')
+    ax.set_xlabel('Edad Promedio')
+    ax.set_ylabel('Aglomerado')
+    ax.set_title('Edad promedio por aglomerado')
+    st.pyplot(fig)        

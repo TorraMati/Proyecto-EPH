@@ -1,10 +1,11 @@
 import streamlit as st
 import os
 import sys
-import streamlit as st
+
 # Construcción correcta de la ruta
-ruta = os.path.abspath("../../src")
-sys.path.append(ruta)
+ruta = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src'))
+if ruta not in sys.path:
+    sys.path.append(ruta)
 
 
 from functions_de_pages import function_caracteristicas_demograficas as function
@@ -20,3 +21,6 @@ anio = st.selectbox("Seleccione un año", InfoAnios)
 
 if st.button("Mostrar distribución"):
     function.distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio, trimestre)
+
+if st.button("Mostrar edad promedio por aglomerado (último trimestre)"):
+    function.edad_promedio_por_aglomerado_ultimo_trimestre()
