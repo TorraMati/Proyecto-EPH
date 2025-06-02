@@ -9,6 +9,19 @@
 
 ---
 
+##  Descripción del proyecto
+
+Este proyecto consiste en el desarrollo de una herramienta interactiva para el análisis de datos provenientes de la Encuesta Permanente de Hogares (EPH), una fuente oficial de información estadística sobre las condiciones de vida de la población en Argentina.
+
+---
+
+##  Requisitos
+
+- **Python**: versión 3.10 o superior  
+- **Sistemas operativos compatibles**: Windows, Linux (macOS se supone que tambien pero no lo probamos) 
+
+---
+
 ##  Instalación de Python
 
 1. Ingresá a: https://www.python.org/downloads/  
