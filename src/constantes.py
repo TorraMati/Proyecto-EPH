@@ -6,7 +6,8 @@ import math
 BASE_DIR = Path(__file__).resolve().parent.parent
 PATH_INPUTS = BASE_DIR  / "datasets" / "archivo_inputs"
 PATH_OUTPUT= BASE_DIR / "datasets" / "archivo_output"
-
+CSV_INDIVIDUO= PATH_OUTPUT / "usu_individual_total.csv"
+CSV_HOGAR= PATH_OUTPUT / "usu_hogar_total.csv"
 
 STR_PROVINCIA = {
     "2": "Gran La Plata",
