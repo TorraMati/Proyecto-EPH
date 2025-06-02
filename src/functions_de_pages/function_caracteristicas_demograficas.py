@@ -3,19 +3,20 @@ import creacion_csv as cc
 from pathlib import Path  
 import columnas
 import streamlit as st
+import pandas as pd
 
-def validarAnio(anio):
-    if not anio.isdigit():
-        st.error("Solo se permiten números.")
-    elif len(anio) < 4:
-        st.error("El año debe tener exactamente 4 dígitos. Faltan dígitos.")
-    elif len(anio) > 4:
-        st.error("El año debe tener exactamente 4 dígitos. Hay dígitos de más.")
-    else:
-        st.success("Año válido.")
+def aniosDisponibles(ruta=constantes.PATH_INPUTS):
+    path_datasets = Path(ruta)
+    archivosEPH = path_datasets.rglob("*.txt")
+    anios = set()
+    for f in archivosEPH:
+            df = pd.read_csv(f, sep=';', usecols=['ANO4'])
+            anios.update(df['ANO4'].unique())
+    return sorted(anios)
 
-def distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio,trimestre):
-   print()
+#def distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio,trimestre):
+ #  df=pd.read_csv(constantes.csvINDIVIDUO())
+   
    
     
     
