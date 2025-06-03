@@ -75,3 +75,5 @@ def trimestre_y_año_existente(año:str, trimestre:str):
             esta_el_archivo = True 
             break
     return esta_el_archivo
+
+ANGLOMERADO_LIST = list(STR_PROVINCIA.values())
