@@ -2,6 +2,7 @@ from pathlib import Path
 import creacion_csv as cc
 import csv
 import math
+import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PATH_INPUTS = BASE_DIR  / "datasets" / "archivo_inputs"
@@ -75,5 +76,15 @@ def trimestre_y_año_existente(año:str, trimestre:str):
             esta_el_archivo = True 
             break
     return esta_el_archivo
+
+def aniosDisponibles(ruta=PATH_INPUTS):
+    path_datasets = Path(ruta)
+    archivosEPH = path_datasets.rglob("*.txt")
+    anios = set()
+    for f in archivosEPH:
+            df = pd.read_csv(f, sep=';', usecols=['ANO4'])
+            anios.update(df['ANO4'].unique())
+    return sorted(anios)
+
 
 ANGLOMERADO_LIST = list(STR_PROVINCIA.values())
