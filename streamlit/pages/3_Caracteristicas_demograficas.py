@@ -7,7 +7,7 @@ ruta = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src'))
 if ruta not in sys.path:
     sys.path.append(ruta)
 
-
+import constantes
 from functions_de_pages import function_caracteristicas_demograficas as function
 
 st.title("Características demográficas")
@@ -22,5 +22,11 @@ anio = st.selectbox("Seleccione un año", InfoAnios)
 if st.button("Mostrar distribución"):
     function.distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio, trimestre)
 
+st.write("EDAD PROMEDIO POR ANGLOMERADO EN EL ULTIMO TRIMESTRE CARGADO")
 if st.button("Mostrar edad promedio por aglomerado (último trimestre)"):
     function.edad_promedio_por_aglomerado_ultimo_trimestre()
+
+st.write("EVOLUCION DE LA DEPENDENCIA DEMOGRAFICA ")
+anglomerado = st.selectbox("selecccione un anglomerado", constantes.ANGLOMERADO_LIST)
+if st.button("mostrar evolucion"):
+    function.evolucion_de_la_dependencia_demografica(anglomerado)
