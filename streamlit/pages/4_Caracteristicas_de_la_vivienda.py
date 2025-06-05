@@ -17,5 +17,5 @@ for x in anios_disponibles : str(x)
 anios_disponibles.append("todos")
 anio = st.selectbox("seleccione aqui su año a consultar",anios_disponibles) 
 
-if st.buttom("mostrar cantidad de viviendas encuestada"):
+if st.button("mostrar cantidad de viviendas encuestada"):
     function.cantidad_de_viviendas_encuestadas(anio)
