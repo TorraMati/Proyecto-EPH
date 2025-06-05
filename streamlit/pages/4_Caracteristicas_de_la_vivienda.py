@@ -19,3 +19,5 @@ anio = st.selectbox("seleccione aqui su año a consultar",anios_disponibles)
 
 if st.button("mostrar cantidad de viviendas encuestada"):
     function.cantidad_de_viviendas_encuestadas(anio)
+if st.button("mostrar grafico de tipo de viviendas y su cantidad"):
+    function.mostrar_proporcion_de_viviendas_por_tipo(anio)
