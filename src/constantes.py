@@ -44,6 +44,12 @@ STR_PROVINCIA = {
     "91": "Rawson – Trelew",
     "93": "Viedma – Carmen de Patagones"
 }
+PISOS_INTERIORES = {
+    1: "mosaico / baldosa / madera / cerámica / alfombra",
+    2 : "cemento / ladrillo fijo",
+    3 : "adrillo suelto / tierra",
+    4 : "otros"
+}
 
 def porcentaje_universal(total,cantidad):
     """recibe los valores total y cantidad y retorna el porcentaje 

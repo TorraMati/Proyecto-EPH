@@ -31,3 +31,11 @@ def mostrar_proporcion_de_viviendas_por_tipo(anio: str):
     plt.xlabel("grafico de tipo de viviendas")
     plt.ylabel("")
     st.pyplot(fig)
+
+def informar_material_predominante_por_aglomerado(anio:str):
+    df = retornar_csv_filtrado_por_año(anio)
+    df = df.groupby("AGLOMERADO")["IV3"].max().reset_index()
+    df["IV3"] = df["IV3"].map(constantes.PISOS_INTERIORES)
+    df["AGLOMERADO"] = df["AGLOMERADO"].astype(str)
+    df["AGLOMERADO"] = df["AGLOMERADO"].map(constantes.STR_PROVINCIA)
+    st.dataframe(df)
