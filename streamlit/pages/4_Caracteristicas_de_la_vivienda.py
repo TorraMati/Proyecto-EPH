@@ -6,7 +6,7 @@ import sys
 ruta = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src'))
 if ruta not in sys.path:
     sys.path.append(ruta)
-from functions_de_pages import function_caracteristicas_vivienda as function
+from functions_de_pages import p4_Caracteristicas_vivienda as function
 import constantes
 
 titulo = st.title("Características de la vivienda")

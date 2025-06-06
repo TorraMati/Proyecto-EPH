@@ -8,7 +8,7 @@ if ruta not in sys.path:
     sys.path.append(ruta)
 
 import constantes
-from functions_de_pages import function_caracteristicas_demograficas as function
+from functions_de_pages import p3_CaracteristicasDemograficas as function
 
 st.title("Características demográficas")
 
