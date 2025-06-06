@@ -8,7 +8,7 @@ if ruta not in sys.path:
     sys.path.append(ruta)
 
 import constantes
-from functions_de_pages import function_caracteristicas_demograficas as function
+from functions_de_pages import p3_CaracteristicasDemograficas as function
 
 st.title("Características demográficas")
 
@@ -27,6 +27,10 @@ if st.button("Mostrar edad promedio por aglomerado (último trimestre)"):
     function.edad_promedio_por_aglomerado_ultimo_trimestre()
 
 st.write("EVOLUCION DE LA DEPENDENCIA DEMOGRAFICA ")
-anglomerado = st.selectbox("selecccione un anglomerado", constantes.ANGLOMERADO_LIST)
-if st.button("mostrar evolucion"):
-    function.evolucion_de_la_dependencia_demografica(anglomerado)
+aglomerado = st.selectbox("selecccione un anglomerado", constantes.AGLOMERADO_LIST)
+if st.button("Mostrar Evolucion"):
+    function.evolucion_de_la_dependencia_demografica(aglomerado)
+    
+st.write("MEDIA Y MEDIANA DE LA EDAD DE LA POBLACIÓN POR AÑO Y TRIMESTRE")
+if st.button("VER"):
+    function.mediaYmediana_Edad(InfoAnios)  
