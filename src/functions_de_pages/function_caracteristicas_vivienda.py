@@ -39,3 +39,14 @@ def informar_material_predominante_por_aglomerado(anio:str):
     df["AGLOMERADO"] = df["AGLOMERADO"].astype(str)
     df["AGLOMERADO"] = df["AGLOMERADO"].map(constantes.STR_PROVINCIA)
     st.dataframe(df)
+
+def mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio:str):
+    df = retornar_csv_filtrado_por_año(anio)
+    total_por_aglomerado = df.groupby("AGLOMERADO")["IV9"].count()
+    con_banio = df.groupby("AGLOMERADO")["IV9"].sum()
+    proporcion = (con_banio / total_por_aglomerado).reset_index()
+    fig, ax = plt.subplots()
+    proporcion.plot(kind = "pie",x = "AGLOMERADO", y = "IV9" ,ax = ax)
+    plt.xlabel("grafico baño en hogar")
+    plt.ylabel("")
+    st.pyplot(fig)

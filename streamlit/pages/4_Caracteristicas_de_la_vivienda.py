@@ -23,3 +23,5 @@ if st.button("mostrar grafico de tipo de viviendas y su cantidad"):
     function.mostrar_proporcion_de_viviendas_por_tipo(anio)
 if st.button("material predominante por anglomerado"):
     function.informar_material_predominante_por_aglomerado(anio)
+if st.button("mostrar proporcion de viviendas con baño dentro del hogar"):
+    function.mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio)
