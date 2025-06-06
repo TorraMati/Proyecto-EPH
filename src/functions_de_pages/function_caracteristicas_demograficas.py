@@ -21,13 +21,13 @@ def cargar_datos_filtrados(anio, trimestre, archivo_csv):
     df_filtrado = df[(df['ANO4'] == anio) & (df['TRIMESTRE'] == trimestre)]
     return df_filtrado
 
-# Creo gráfico de distribución por edad (cada 10 años) y sexo 
+
 def distribucion_de_la_poblacion_por_grupos_de_edad_y_sexo(anio, trimestre):
     df = cargar_datos_filtrados(anio, trimestre, constantes.CSV_INDIVIDUO)
     if df.empty:
         print("No hay datos para ese año y trimestre.")
         return
-  #borro lineas vacias con dropna
+
     df = df.dropna(subset=['CH04', 'CH06'])
     df['CH06'] = df['CH06'].astype(int)
     
@@ -80,3 +80,50 @@ def edad_promedio_por_aglomerado_ultimo_trimestre():
     ax.set_ylabel('Aglomerado')
     ax.set_title('Edad promedio por aglomerado')
     st.pyplot(fig)        
+    
+#Creo funcion para pasar valores String a Int para comparar    
+def pasarAint(df):
+    columnas_a_convertir = ['CH06', 'PONDERA', 'AGLOMERADO', 'ANO4', 'TRIMESTRE']
+    for col in columnas_a_convertir:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors='coerce').astype('Int64')
+        
+# Busco aglomerado ingresado.        
+def encuentroAglomerado(aglo):
+    nombre_a_codigo = {v: int(k) for k, v in constantes.STR_PROVINCIA.items()}
+    aglo_codigo = nombre_a_codigo.get(aglo)
+    if aglo_codigo is None:
+        st.error("Sin información para el aglomerado seleccionado.")
+        return None
+    return aglo_codigo
+    
+ # Funcionalidad y grafico de tabla   
+def evolucion_de_la_dependencia_demografica(aglo_nombre):
+    aglo_codigo = encuentroAglomerado(aglo_nombre)
+    if aglo_codigo is None:
+        return  
+
+    df = pd.read_csv(constantes.CSV_INDIVIDUO, sep=';', encoding='latin1')
+    pasarAint(df)
+    df = df.dropna(subset=['CH06', 'PONDERA', 'ANO4', 'TRIMESTRE', 'AGLOMERADO'])
+
+    mi_df = df[df['AGLOMERADO'] == aglo_codigo].copy()
+    mi_df['dependientes'] = mi_df['CH06'].apply(lambda x: 1 if (x < 15 or x > 64) else 0) * mi_df['PONDERA']
+    mi_df['activos'] = mi_df['CH06'].apply(lambda x: 1 if (15 <= x <= 64) else 0) * mi_df['PONDERA']
+
+    agrupado = mi_df.groupby(['ANO4', 'TRIMESTRE']).agg({
+        'dependientes': 'sum',
+        'activos': 'sum'
+    }).reset_index()
+
+    agrupado['tasa_dependencia'] = agrupado.apply(
+        lambda row: (row['dependientes'] / row['activos']) * 100 if row['activos'] > 0 else None,
+        axis=1
+    )
+
+    st.subheader(f"Tasa de dependencia para el aglomerado {aglo_nombre}")
+    st.dataframe(agrupado.rename(columns={
+        'ANO4': 'Año',
+        'TRIMESTRE': 'Trimestre',
+        'tasa_dependencia': 'Tasa de dependencia (%)'
+    }))

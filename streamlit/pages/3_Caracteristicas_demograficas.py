@@ -27,6 +27,6 @@ if st.button("Mostrar edad promedio por aglomerado (último trimestre)"):
     function.edad_promedio_por_aglomerado_ultimo_trimestre()
 
 st.write("EVOLUCION DE LA DEPENDENCIA DEMOGRAFICA ")
-anglomerado = st.selectbox("selecccione un anglomerado", constantes.ANGLOMERADO_LIST)
-if st.button("mostrar evolucion"):
-    function.evolucion_de_la_dependencia_demografica(anglomerado)
+aglomerado = st.selectbox("selecccione un anglomerado", constantes.AGLOMERADO_LIST)
+if st.button("Mostrar Evolucion"):
+    function.evolucion_de_la_dependencia_demografica(aglomerado)

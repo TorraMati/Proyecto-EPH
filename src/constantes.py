@@ -93,4 +93,4 @@ def aniosDisponibles(ruta=PATH_INPUTS):
     return sorted(anios)
 
 
-ANGLOMERADO_LIST = list(STR_PROVINCIA.values())
+AGLOMERADO_LIST = list(STR_PROVINCIA.values())
