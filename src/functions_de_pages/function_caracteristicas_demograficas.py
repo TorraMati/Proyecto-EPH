@@ -127,3 +127,38 @@ def evolucion_de_la_dependencia_demografica(aglo_nombre):
         'TRIMESTRE': 'Trimestre',
         'tasa_dependencia': 'Tasa de dependencia (%)'
     }))
+
+# Funcion que informa la media y mediana de la edad de la población. 
+def mediaYmediana_Edad(aniosDisponibles):
+    df = pd.read_csv(constantes.CSV_INDIVIDUO, sep=';', encoding='latin1')
+    df['CH06'] = pd.to_numeric(df['CH06'], errors='coerce')
+    df['ANO4'] = pd.to_numeric(df['ANO4'], errors='coerce')
+    df['TRIMESTRE'] = pd.to_numeric(df['TRIMESTRE'], errors='coerce')
+    
+    df = df[df['ANO4'].isin(aniosDisponibles)]
+    df = df.dropna(subset=['CH06', 'ANO4', 'TRIMESTRE'])
+    
+    resumen = df.groupby(['ANO4', 'TRIMESTRE'])['CH06'].agg(['mean', 'median']).reset_index()
+
+    resumen = resumen.rename(columns={
+        'ANO4': 'Año',
+        'TRIMESTRE': 'Trimestre',
+        'mean': 'Edad Media',
+        'median': 'Edad Mediana'
+    })
+
+    plt.figure(figsize=(10, 6))
+
+    for año in aniosDisponibles:
+        datos_año = resumen[resumen['Año'] == año]
+        plt.plot(datos_año['Trimestre'], datos_año['Edad Media'], marker='o', label=f'Edad Media {año}')
+        plt.plot(datos_año['Trimestre'], datos_año['Edad Mediana'], marker='x', linestyle='--', label=f'Edad Mediana {año}')
+
+    plt.title('Evolución de Edad Media y Mediana por Año y Trimestre')
+    plt.xlabel('Trimestre')
+    plt.ylabel('Edad (años)')
+    
+    plt.xticks([1, 2, 3, 4])
+    plt.legend()
+    plt.grid(True)
+    st.pyplot(plt)

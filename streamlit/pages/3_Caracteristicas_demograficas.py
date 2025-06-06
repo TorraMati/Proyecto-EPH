@@ -30,3 +30,7 @@ st.write("EVOLUCION DE LA DEPENDENCIA DEMOGRAFICA ")
 aglomerado = st.selectbox("selecccione un anglomerado", constantes.AGLOMERADO_LIST)
 if st.button("Mostrar Evolucion"):
     function.evolucion_de_la_dependencia_demografica(aglomerado)
+    
+st.write("MEDIA Y MEDIANA DE LA EDAD DE LA POBLACIÓN POR AÑO Y TRIMESTRE")
+if st.button("VER"):
+    function.mediaYmediana_Edad(InfoAnios)  
