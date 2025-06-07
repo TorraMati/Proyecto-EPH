@@ -17,11 +17,40 @@ for x in anios_disponibles : str(x)
 anios_disponibles.append("todos")
 anio = st.selectbox("seleccione aqui su año a consultar",anios_disponibles) 
 
-if st.button("mostrar cantidad de viviendas encuestada"):
-    function.cantidad_de_viviendas_encuestadas(anio)
-if st.button("mostrar grafico de tipo de viviendas y su cantidad"):
-    function.mostrar_proporcion_de_viviendas_por_tipo(anio)
-if st.button("material predominante por anglomerado"):
-    function.informar_material_predominante_por_aglomerado(anio)
-if st.button("mostrar proporcion de viviendas con baño dentro del hogar"):
-    function.mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio)
+with st.container(border = True):
+    st.write("Se mostrará la cantidad total de viviendas incluidas en la encuesta para el año " \
+    "seleccionado.")
+    if st.button("mostrar"):
+        function.cantidad_de_viviendas_encuestadas(anio)
+
+with st.container(border = True):
+    st.write("mostrar la cantidad total de viviendas incluidas en la encuesta para el año" \
+    "seleccionado.")
+    if st.button("mostrar grafico de tipo de viviendas y su cantidad"):
+        function.mostrar_proporcion_de_viviendas_por_tipo(anio)
+
+with st.container(border = True):
+    st.write("mostrar cuál es el material predominante en los pisos" \
+    "interiores de las viviendas.")
+    if st.button("material predominante por anglomerado"):
+        function.informar_material_predominante_por_aglomerado(anio)
+
+with st.container(border = True):
+    st.write("mostrar  cuál es el material predominante en los pisos " \
+    "interiores de las viviendas por anglomerado")
+    if st.button("mostrar proporcion de viviendas con baño dentro del hogar"):
+        function.mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio)
+
+with st.container(border = True):
+    st.write("mostrar evolucion del regimen de tenencia")
+    aglomerado = st.selectbox("selecccione un anglomerado", constantes.AGLOMERADO_LIST)
+    lista_de_tenencias = list(constantes.TIPO_DE_TENENCIA.values())
+    lista_de_tenencias.append("todos")
+    tipo_de_tenencia = st.multiselect("seleccione  el tipo de tenencia", lista_de_tenencias)
+    if st.button("mostrar evolucion"):
+        if (tipo_de_tenencia == None):
+            function.mostrar_evolucion_del_regimen_de_tenencia_del_anglomerado(anio,aglomerado,tipo_de_tenencia)
+        else:
+            st.write("selecciona minimo un tipo de tenencia")
+
+
