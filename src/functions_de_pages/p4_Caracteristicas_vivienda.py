@@ -42,8 +42,17 @@ def mostrar_proporcion_de_viviendas_por_tipo(anio: str):
     st.pyplot(fig)
 
 def informar_material_predominante_por_aglomerado(anio:str):
+    """se envia el año a evaluar en formato str con 
+    los 4 digitos y muestra en streamlit un grafico de pie hecho 
+    con matplotlib """
+
+    #se filtra el csv por el año a buscar y se guarda el dataframe
     df = retornar_csv_filtrado_por_año(anio)
+
+    #se agrupa por anglomerado el tipo de piso de interior
     df = df.groupby("AGLOMERADO")["IV3"].max().reset_index()
+
+    #se cambia los valores numericos por sus valor string
     df["IV3"] = df["IV3"].map(constantes.PISOS_INTERIORES)
     df["AGLOMERADO"] = df["AGLOMERADO"].astype(str)
     df["AGLOMERADO"] = df["AGLOMERADO"].map(constantes.STR_PROVINCIA)
