@@ -41,15 +41,40 @@ def informar_material_predominante_por_aglomerado(anio:str):
     st.dataframe(df)
 
 def mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio:str):
+    """se envia el año que se quiere evaluar y se imprime un dataframe en streamlit 
+    que muestra la proporcion de viviendas que cuentan con un baño dentro de su hogar
+    por anglomerado """
+
+    #se filtra el csv por el año a buscar y se guarda el dataframe
     df = retornar_csv_filtrado_por_año(anio)
+
+    #se consigue el total de ponderacion por anglomerado y se guarda en una nueva variable
+    #para proximamente fusionar
     total_de_baños_encuestados = df.groupby("AGLOMERADO")["PONDERA"].sum().reset_index()
+
+    #se filtra el dataframe por los hogares que tengan baño adentro de sus casas
     df = df[df["IV9"] == 1]
+
+    #se agrupa el dataframe por anglomerado i por IV9, y se suma la ponderacion
     df_agrupado_con_baño_dentro = df.groupby(["AGLOMERADO","IV9"])["PONDERA"].sum().reset_index()
+
+    #se fusiona los dos datasets, el que tiene filtrado por baño dentro de las casas 
+    #y por el que tiene el total de baños para obtener la proporcion
     df_agrupado_con_baño_dentro = pd.merge(df_agrupado_con_baño_dentro,total_de_baños_encuestados,
                                            on= "AGLOMERADO", how= "left")
+    
+    #se calcula a proporcion
     df_agrupado_con_baño_dentro["IV9"] = (df_agrupado_con_baño_dentro["PONDERA_x"]/df_agrupado_con_baño_dentro["PONDERA_y"])*100 
+
+    #se elimina las columnas que tienen las ponderaciones
     df_agrupado_con_baño_dentro.drop(columns = ["PONDERA_x","PONDERA_y"], inplace = True)
+
+    #se cambia el nombre de la columna IV9 para que diga porcentaje
     df_agrupado_con_baño_dentro.rename(columns = {"IV9": "PORCENTAJE"}, inplace= True)
+
+    #se cambia el codigo de anglomerado por su string
     df_agrupado_con_baño_dentro["AGLOMERADO"] = df_agrupado_con_baño_dentro["AGLOMERADO"].astype(str)
     df_agrupado_con_baño_dentro["AGLOMERADO"] = df_agrupado_con_baño_dentro["AGLOMERADO"].map(constantes.STR_PROVINCIA)
+    
+    #se imprime el dataframe
     st.dataframe(df_agrupado_con_baño_dentro)
