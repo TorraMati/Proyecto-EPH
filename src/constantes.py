@@ -50,6 +50,16 @@ PISOS_INTERIORES = {
     3 : "adrillo suelto / tierra",
     4 : "otros"
 }
+TIPO_DE_TENENCIA = {
+    1 : "Propietario de la vivienda y el terreno",
+    2 : "Propietario de la vivienda solamente",
+    3 : "Inquilino / arrendatario de la vivienda",
+    4 : "Ocupante por pago de impuestos / expensas",
+    5 : "Ocupante en relación de dependencia",
+    6 : "Ocupante gratuito (con permiso)",
+    7 : "Ocupante de hecho (sin permiso)",
+    8 : "Está en sucesión"
+}
 
 def porcentaje_universal(total,cantidad):
     """recibe los valores total y cantidad y retorna el porcentaje 
@@ -92,5 +102,13 @@ def aniosDisponibles(ruta=PATH_INPUTS):
             anios.update(df['ANO4'].unique())
     return sorted(anios)
 
+def buscar_codigo_aglomerado(aglomerado:str):
+    """esta funcion retorna el codigo de aglomerado
+        en base al valor enviado por parametro, 
+        retorna none si no lo encuentra"""
+    for codigo,str_aglomerado in STR_PROVINCIA.items():
+        if (str_aglomerado == aglomerado):
+            return codigo
+    return None
 
 AGLOMERADO_LIST = list(STR_PROVINCIA.values())
