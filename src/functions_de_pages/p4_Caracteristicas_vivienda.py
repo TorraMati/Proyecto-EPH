@@ -24,8 +24,17 @@ def cantidad_de_viviendas_encuestadas(anio:str):
     st.write(df["PONDERA"].sum())
 
 def mostrar_proporcion_de_viviendas_por_tipo(anio: str):
+    """se envia el año a evaluar en formato str con 
+    los 4 digitos y muestra en streamlit un grafico de pie hecho 
+    con matplotlib """
+
+    #se filtra el csv por el año a buscar y se guarda el dataframe
     df = retornar_csv_filtrado_por_año(anio)
+    
+    #se consigue la cantidad de de los valores en TIPO_HOGAR decada categoria
     df = df["TIPO_HOGAR"].value_counts()
+
+    #se imprime el grafico
     fig, ax = plt.subplots()
     df.plot(kind = "pie",autopct= lambda cant: f"{int(round(cant*df.sum()/100))}",ax = ax)
     plt.xlabel("grafico de tipo de viviendas")
