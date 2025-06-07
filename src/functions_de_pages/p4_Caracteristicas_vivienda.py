@@ -42,11 +42,14 @@ def informar_material_predominante_por_aglomerado(anio:str):
 
 def mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio:str):
     df = retornar_csv_filtrado_por_año(anio)
-    total_por_aglomerado = df.groupby("AGLOMERADO")["IV9"].count()
-    con_banio = df.groupby("AGLOMERADO")["IV9"].sum()
-    proporcion = (con_banio / total_por_aglomerado).reset_index()
-    fig, ax = plt.subplots()
-    proporcion.plot(kind = "pie",x = "AGLOMERADO", y = "IV9" ,ax = ax)
-    plt.xlabel("grafico baño en hogar")
-    plt.ylabel("")
-    st.pyplot(fig)
+    total_de_baños_encuestados = df.groupby("AGLOMERADO")["PONDERA"].sum().reset_index()
+    df = df[df["IV9"] == 1]
+    df_agrupado_con_baño_dentro = df.groupby(["AGLOMERADO","IV9"])["PONDERA"].sum().reset_index()
+    df_agrupado_con_baño_dentro = pd.merge(df_agrupado_con_baño_dentro,total_de_baños_encuestados,
+                                           on= "AGLOMERADO", how= "left")
+    df_agrupado_con_baño_dentro["IV9"] = (df_agrupado_con_baño_dentro["PONDERA_x"]/df_agrupado_con_baño_dentro["PONDERA_y"])*100 
+    df_agrupado_con_baño_dentro.drop(columns = ["PONDERA_x","PONDERA_y"], inplace = True)
+    df_agrupado_con_baño_dentro.rename(columns = {"IV9": "PORCENTAJE"}, inplace= True)
+    df_agrupado_con_baño_dentro["AGLOMERADO"] = df_agrupado_con_baño_dentro["AGLOMERADO"].astype(str)
+    df_agrupado_con_baño_dentro["AGLOMERADO"] = df_agrupado_con_baño_dentro["AGLOMERADO"].map(constantes.STR_PROVINCIA)
+    st.dataframe(df_agrupado_con_baño_dentro)
