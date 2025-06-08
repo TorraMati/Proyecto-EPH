@@ -4,10 +4,11 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
+
 def retornar_csv_filtrado_por_año(anio:str = "todos"):
     """se envia un año de tipo String con los 4 digitos o la clave "todos"
     y de vuelve un dataframe filtrado por el año o todos el dataframe"""
-    df = pd.read_csv(constantes.CSV_HOGAR, delimiter= ";")
+    df = pd.read_csv(constantes.CSV_HOGAR, delimiter= ";", low_memory = False)
     df = df[df["REALIZADA"] == 1]
     if not (anio == "todos"):
         df = df[df["ANO4"] == anio]
@@ -96,3 +97,14 @@ def mostrar_proporcion_de_viviendas_con_baño_en_hogar(anio:str):
     
     #se imprime el dataframe
     st.dataframe(df_agrupado_con_baño_dentro)
+def buscar_codigos_de_tenencia(tenencias:list):
+    lista_de_codigos = []
+    for codigo,str_tenencia in constantes.TIPO_DE_TENENCIA.items():
+        if (str_tenencia in tenencias):
+            lista_de_codigos.append(codigo)
+    return lista_de_codigos
+def mostrar_evolucion_del_regimen_de_tenencia_del_anglomerado(anio:str,aglomerado:str,tipo_de_tenencia:list):
+    df = retornar_csv_filtrado_por_año(anio)
+    df_filtrado = df[df["AGLOMERADO"] == constantes.buscar_codigo_aglomerado(aglomerado)]
+    df_filtrado = df[df["II7"].isin(buscar_codigos_de_tenencia(tipo_de_tenencia))]
+    st.dataframe(df_filtrado)

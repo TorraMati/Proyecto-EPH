@@ -45,12 +45,11 @@ with st.container(border = True):
     st.write("mostrar evolucion del regimen de tenencia")
     aglomerado = st.selectbox("selecccione un anglomerado", constantes.AGLOMERADO_LIST)
     lista_de_tenencias = list(constantes.TIPO_DE_TENENCIA.values())
-    lista_de_tenencias.append("todos")
     tipo_de_tenencia = st.multiselect("seleccione  el tipo de tenencia", lista_de_tenencias)
     if st.button("mostrar evolucion"):
-        if (tipo_de_tenencia == None):
-            function.mostrar_evolucion_del_regimen_de_tenencia_del_anglomerado(anio,aglomerado,tipo_de_tenencia)
+        if len(tipo_de_tenencia) == 0:
+            st.write("ingrese un tipo de tenencia")
         else:
-            st.write("selecciona minimo un tipo de tenencia")
+            function.mostrar_evolucion_del_regimen_de_tenencia_del_anglomerado(anio,aglomerado,tipo_de_tenencia)
 
 
