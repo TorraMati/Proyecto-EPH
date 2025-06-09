@@ -11,6 +11,8 @@ import constantes
 from functions_de_pages import p3_CaracteristicasDemograficas as function
 
 st.title("Características demográficas")
+st.write("En esta sección se visualizará información relacionada a la características demográficas de la población argentina según la EPH")
+st.markdown('---')
 
 st.write("DISTRIBUCION DE LA POBLACION POR GRUPOS DE EDAD Y SEXO ")
 

@@ -10,6 +10,8 @@ from functions_de_pages import p4_Caracteristicas_vivienda as function
 import constantes
 
 titulo = st.title("Características de la vivienda")
+st.write("En esta sección se visualizará información relacionada a las características de las viviendas de la población argentina según la EPH")
+st.markdown('---')
 
 st.write("ingrese el año a seleccionar ")
 anios_disponibles = constantes.aniosDisponibles()
