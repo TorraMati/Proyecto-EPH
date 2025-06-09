@@ -53,6 +53,6 @@ def control_de_archivos():
     return hay_faltante
 def forzar_actualizacion():
     if (not control_de_archivos()):
-        st.write("el chequeo resulto exitoso")
+        st.success("✔️ ¡El chequeo resulto exitoso")
         cargar_hogar()
         cargar_individuo()
