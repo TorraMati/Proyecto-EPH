@@ -6,15 +6,6 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-def aniosDisponibles(ruta=constantes.PATH_INPUTS):
-    path_datasets = Path(ruta)
-    archivosEPH = path_datasets.rglob("*.txt")
-    anios = set()
-    for f in archivosEPH:
-            df = pd.read_csv(f, sep=';', usecols=['ANO4'])
-            anios.update(df['ANO4'].unique())
-    return sorted(anios)
-
 #Esta funcion me retorna un DataFrame solo con las filas que son del año y trimestre recibido
 def cargar_datos_filtrados(anio, trimestre, archivo_csv):
     df = pd.read_csv(archivo_csv, sep=';')

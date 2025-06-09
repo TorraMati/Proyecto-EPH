@@ -16,10 +16,10 @@ st.markdown('---')
 
 st.subheader("DISTRIBUCIÓN DE LA POBLACIÓN POR GRUPOS DE EDAD Y SEXO")
 with st.expander("Ver detalles"):
-    st.write("Seleccione un año y mes para visualizar un gráfico de barras con la información relevante de ese período de la distribución de la población por grupos de edad (cada 10 años)")
+    st.write("Al seleccionar un año y mes podra ver un gráfico de barras con la información relevante de ese período de la distribución de la población por grupos de edad (cada 10 años)")
 
 
-InfoAnios=function.aniosDisponibles()
+InfoAnios=constantes.aniosDisponibles()
 trimestre = st.selectbox("Ingrese el trimestre", [1, 2, 3, 4])
 anio = st.selectbox("Seleccione un año", InfoAnios)
 
