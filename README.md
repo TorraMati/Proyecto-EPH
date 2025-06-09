@@ -57,7 +57,7 @@ Esto abrirá una interfaz web desde la cual podés abrir y ejecutar el notebook.
 
 ### Entorno Virtual (opcional)
 
-Si estás trabajando con un entorno virtual, **asegurate de activarlo** antes de ejecutar Jupyter.
+Si estás trabajando con un entorno virtual, **asegurese de activarlo** antes de ejecutar Jupyter.
 
 ### Dependencias
 
